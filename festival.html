@@ -1,10 +1,40 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Petunjuk Teknis - Festival Anak Muslim 2027</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+	<title>Petunjuk Teknis FPM 2027 — MTs Prof. YPI Syahda</title>
+
+	<meta name="description" content="Petunjuk Teknis Festival Anak Muslim 2027 yang diselenggarakan oleh MTs Prof. YPI Syahda, Boyolali. Informasi cabang lomba, ketentuan peserta, penilaian, dan pendaftaran." />
+	<meta name="keywords" content="Festival Anak Muslim 2027, FPM 2027, MTs Prof YPI Syahda, Lomba Adzan, Khitobah, Senam, Penalti, E-Sport, Boyolali" />
+	<meta name="author" content="MTs Prof. YPI Syahda" />
+
+	<link rel="canonical" href="https://mtsprofypisyahda.sch.id/petunjuk.html" />
+
+	<link rel="icon" type="image/png" href="/images/logo.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="/images/logo.png">
+	<link rel="icon" sizes="192x192" href="/images/logo.png">
+	<link rel="icon" sizes="512x512" href="/images/logo.png">
+
+	<link rel="icon" href="/favicon.ico" type="image/x-icon">
+	<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+
+	<meta property="og:title" content="Petunjuk Teknis Festival Anak Muslim 2027 — MTs Prof. YPI Syahda" />
+	<meta property="og:description" content="Panduan lengkap pelaksanaan Festival Anak Muslim 2027: cabang lomba, ketentuan, penilaian, hadiah, dan pendaftaran." />
+	<meta property="og:image" content="https://mtsprofypisyahda.sch.id/images/logo.png" />
+	<meta property="og:url" content="https://mtsprofypisyahda.sch.id/petunjuk.html" />
+	<meta property="og:type" content="website" />
+	<meta property="og:locale" content="id_ID" />
+
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Petunjuk Teknis FPM 2027 — MTs Prof. YPI Syahda" />
+	<meta name="twitter:description" content="Panduan lengkap Festival Anak Muslim 2027." />
+	<meta name="twitter:image" content="https://mtsprofypisyahda.sch.id/images/logo.png" />
+
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+	<meta name="theme-color" content="#0b6b30" />
+
 <style>
 /* ===============================
    RESET & BASE
@@ -80,11 +110,11 @@ header {
   font-size: 1.1rem;
   font-weight: 600;
   color: #fff;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .logo-subtitle {
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 400;
   color: #eaffea;
 }
@@ -107,18 +137,10 @@ nav a:hover {
   cursor: pointer;
 }
 
-.menu-toggle span {
-  height: 3px;
-  width: 25px;
-  background: white;
-  margin: 4px 0;
-  transition: 0.3s;
-}
-
 /* ===============================
    MOBILE NAVIGATION
 ================================ */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   nav {
     position: absolute;
     top: 70px;
@@ -144,7 +166,8 @@ nav a:hover {
     color: var(--hijau-tua);
     padding: 14px 0;
     display: block;
-    border-bottom: none;
+    margin: 0;
+    border-bottom: 1px solid #e3f5e3;
   }
 
   nav a:hover {
@@ -178,36 +201,33 @@ nav a:hover {
   .menu-toggle.active span:nth-child(2) { transform: scaleX(0.6); }
   .menu-toggle.active span:nth-child(3) { transform: translateX(-8px); opacity: 0; }
 
+  .nav-overlay {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    z-index: 1000;
+  }
+
+  nav.active ~ .nav-overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+
   .logo img { width: 52px; height: 52px; }
   .logo-text { line-height: 1; }
-  .logo-title { font-size: 1rem; margin-bottom: 10px; }
-  .logo-subtitle { font-size: 0.5rem; }
+  .logo-title { font-size: 0.95rem; margin-bottom: 4px; }
+  .logo-subtitle { font-size: 0.6rem; }
 }
 
-/* ===============================
-   JUDUL
-================================ */
-.judul {
-  text-align: center;
-  padding: 2rem 1rem 1rem;
-}
-
-.judul h2 {
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--hijau-tua);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-.judul h2::after {
-  content: "";
-  display: block;
-  width: 80px;
-  height: 4px;
-  background: var(--hijau-tua);
-  margin: 10px auto 0;
-  border-radius: 2px;
+@media (min-width: 901px) {
+  .nav-overlay { display: none !important; }
 }
 
 /* ===============================
@@ -473,28 +493,34 @@ nav a:hover {
   font-size: 1.2rem;
 }
 
-/* QR placeholder */
+/* QR Code */
 .qr-placeholder {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 220px;
-  height: 220px;
+  width: 240px;
+  height: 240px;
   margin: 20px auto;
-  background: #f8fff8;
-  border: 3px dashed var(--hijau-muda);
+  background: #ffffff;
+  border: 3px solid #cfe8cf;
   border-radius: 16px;
-  text-align: center;
-  padding: 20px;
-  color: #0b5a28;
-  font-size: 0.9rem;
-  line-height: 1.6;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.qr-placeholder .qr-icon {
-  font-size: 3rem;
-  margin-bottom: 10px;
+.qr-placeholder:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(11, 107, 48, 0.12);
+}
+
+.qr-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
 }
 
 /* Kontak */
@@ -632,15 +658,31 @@ footer {
   font-family: "Poppins", sans-serif;
 }
 
-.footer-panitia {
-  font-weight: 600;
-  font-size: 0.95rem;
-  margin-bottom: 6px;
+.footer-social {
+  margin-bottom: 12px;
+}
+
+.footer-social a {
+  display: inline-block;
+  margin: 0 8px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.footer-social a:hover {
+  transform: scale(1.2);
+  opacity: 0.8;
+}
+
+.footer-social img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
 }
 
 .footer-bottom {
   font-size: 0.85rem;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 /* ===============================
@@ -696,10 +738,6 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  .tabel-nilai {
-    font-size: 0.85rem;
-  }
-
   .tabel-nilai th,
   .tabel-nilai td {
     padding: 8px 10px;
@@ -707,9 +745,9 @@ footer {
   }
 
   .qr-placeholder {
-    width: 180px;
-    height: 180px;
-    font-size: 0.85rem;
+    width: 200px;
+    height: 200px;
+    padding: 12px;
   }
 
   .total-hadiah .nominal {
@@ -730,6 +768,11 @@ footer {
     box-sizing: border-box;
   }
 
+  .footer-social img {
+    width: 22px;
+    height: 22px;
+  }
+
   .footer-bottom {
     font-size: 0.8rem;
     line-height: 1.4;
@@ -738,11 +781,6 @@ footer {
 }
 
 @media (max-width: 480px) {
-  .judul h2 {
-    font-size: 17px;
-    letter-spacing: 1px;
-  }
-
   .petunjuk-card {
     padding: 22px 16px;
   }
@@ -765,28 +803,27 @@ footer {
      HEADER
 ================================ -->
 <header>
-  <div class="logo">
-    <img src="logo.png" alt="Logo YPI SYAHDA">
-    <div class="logo-text">
-      <span class="logo-title">MTs Prof YPI SYAHDA</span>
-      <span class="logo-subtitle">Festival Anak Muslim 2027</span>
+	<div class="logo">
+	  <img src="images/logo.png" alt="Logo">
+	  <div class="logo-text">
+		<div class="logo-title">MTs Prof YPI SYAHDA</div>
+		<div class="logo-subtitle">
+		  Dk. Randu, Ds. Temon, Kec. Simo, Kab. Boyolali
+		</div>
+	  </div>
+	</div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span><span></span><span></span>
     </div>
-  </div>
-
-  <nav id="nav-menu">
-    <a href="index.html">Beranda</a>
-    <a href="index.html#visi">Visi &amp; Misi</a>
-    <a href="index.html#galeri">Galeri</a>
-    <a href="index.html#ekstra">Ekstrakurikuler</a>
-    <a href="petunjuk.html">Petunjuk FPM</a>
-    <a href="index.html#info-kontak">Kontak</a>
-  </nav>
-
-  <div class="menu-toggle" id="menu-toggle">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
+    <nav id="navbar">
+      <a href="index.html">Beranda</a>
+      <a href="data-artikel.html">Artikel</a>
+      <a href="informasi.html">Staff Pengajar</a>
+      <a href="daftar.html">Pendaftaran</a>
+	  <a href="about.html">Tentang</a>
+    </nav>
+	<div class="nav-overlay"></div>
 </header>
 
 <main>
@@ -837,10 +874,10 @@ footer {
     </div>
 
     <!-- KATA PENGANTAR -->
-    <div class="petunjuk-card">
-      <h3><span class="icon-badge">ii</span> Kata Pengantar</h3>
-      <p>Buku petunjuk ini disusun sebagai pedoman bagi peserta, guru pendamping, panitia, dan dewan juri dalam pelaksanaan Festival Anak Muslim 2027. Seluruh pihak diharapkan memahami ketentuan setiap cabang lomba serta menjunjung tinggi kejujuran, sportivitas, persaudaraan, dan akhlak mulia.</p>
-    </div>
+	<div class="petunjuk-card">
+	  <h3><span class="icon-badge">ii</span> Kata Pengantar</h3>
+	  <p>Petunjuk teknis ini disusun sebagai pedoman bagi peserta, guru pendamping, panitia, dan dewan juri dalam pelaksanaan Festival Anak Muslim 2027. Seluruh pihak diharapkan memahami ketentuan setiap cabang lomba serta menjunjung tinggi kejujuran, sportivitas, persaudaraan, dan akhlak mulia.</p>
+	</div>
 
     <!-- TUJUAN KEGIATAN -->
     <div class="petunjuk-card">
@@ -867,7 +904,7 @@ footer {
       </ul>
     </div>
 
-    <!-- CABANG LOMBA (RINGKASAN) -->
+    <!-- CABANG LOMBA -->
     <div class="petunjuk-card">
       <h3><span class="icon-badge">v</span> Cabang Lomba</h3>
       <h4>Individu</h4>
@@ -883,7 +920,7 @@ footer {
       </ul>
     </div>
 
-    <!-- ================= LOMBA 1: ADZAN ================= -->
+    <!-- LOMBA 1: ADZAN -->
     <div class="petunjuk-card">
       <div class="lomba-divider">
         <span class="nomor-lomba">1</span>
@@ -921,7 +958,7 @@ footer {
       </div>
     </div>
 
-    <!-- ================= LOMBA 2: KHITOBAH ================= -->
+    <!-- LOMBA 2: KHITOBAH -->
     <div class="petunjuk-card">
       <div class="lomba-divider">
         <span class="nomor-lomba">2</span>
@@ -960,7 +997,7 @@ footer {
       </div>
     </div>
 
-    <!-- ================= LOMBA 3: SENAM ================= -->
+    <!-- LOMBA 3: SENAM -->
     <div class="petunjuk-card">
       <div class="lomba-divider">
         <span class="nomor-lomba">3</span>
@@ -996,7 +1033,7 @@ footer {
       </table>
     </div>
 
-    <!-- ================= LOMBA 4: PENALTI ================= -->
+    <!-- LOMBA 4: PENALTI -->
     <div class="petunjuk-card">
       <div class="lomba-divider">
         <span class="nomor-lomba">4</span>
@@ -1034,7 +1071,7 @@ footer {
       </div>
     </div>
 
-    <!-- ================= LOMBA 5: E-SPORT ================= -->
+    <!-- LOMBA 5: E-SPORT -->
     <div class="petunjuk-card">
       <div class="lomba-divider">
         <span class="nomor-lomba">5</span>
@@ -1098,10 +1135,9 @@ footer {
       <h3><span class="icon-badge">6</span> Pendaftaran Peserta</h3>
       <p>Pendaftaran dilakukan dengan mengisi formulir resmi Festival Anak Muslim 2027. Data yang diminta meliputi identitas sekolah, peserta, guru pendamping, nomor kontak, pilihan cabang lomba, dan data anggota tim untuk lomba kelompok.</p>
 
-      <div class="qr-placeholder">
-        <div class="qr-icon">▣</div>
-        <div>QR Code Pendaftaran akan ditempelkan setelah link Google Form aktif.</div>
-      </div>
+	<div class="qr-placeholder">
+	  <img src="images/qr-pendaftaran.png" alt="QR Code Pendaftaran FPM 2027" class="qr-image">
+	</div>
 
       <p style="text-align:center; font-size:0.92rem; color:#666;">Pindai kode QR ini untuk membuka formulir pendaftaran resmi.</p>
 
@@ -1144,8 +1180,21 @@ footer {
      FOOTER
 ================================ -->
 <footer>
-  <div class="footer-panitia">PANITIA FESTIVAL ANAK MUSLIM 2027<br>MTs PROF YPI SYAHDA</div>
-  <div class="footer-bottom">&copy; 2027 MTs Prof YPI SYAHDA. Seluruh hak cipta dilindungi.</div>
+  <div class="footer-social">
+    <a href="https://instagram.com/mtsprofypisyahda" target="_blank">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" alt="Instagram" width="24" height="24">
+    </a>
+    <a href="#" target="_blank">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" alt="Facebook" width="24" height="24">
+    </a>
+    <a href="mailto:mtsprofypisyahda@gmail.com">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/gmail.svg" alt="Email" width="24" height="24">
+    </a>
+  </div>
+
+  <div class="footer-bottom">
+    &copy; 2025 MTs Prof YPI Syahda — All Rights Reserved
+  </div>
 </footer>
 
 <!-- ===============================
@@ -1153,12 +1202,29 @@ footer {
 ================================ -->
 <script>
   const menuToggle = document.getElementById('menu-toggle');
-  const navMenu = document.getElementById('nav-menu');
+  const navbar = document.getElementById('navbar');
+  const navOverlay = document.querySelector('.nav-overlay');
 
-  if (menuToggle && navMenu) {
+  if (menuToggle && navbar) {
     menuToggle.addEventListener('click', () => {
-      navMenu.classList.toggle('active');
+      navbar.classList.toggle('active');
       menuToggle.classList.toggle('active');
+    });
+
+    // Tutup menu saat klik overlay
+    if (navOverlay) {
+      navOverlay.addEventListener('click', () => {
+        navbar.classList.remove('active');
+        menuToggle.classList.remove('active');
+      });
+    }
+
+    // Tutup menu saat klik link (mobile)
+    navbar.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navbar.classList.remove('active');
+        menuToggle.classList.remove('active');
+      });
     });
   }
 </script>
