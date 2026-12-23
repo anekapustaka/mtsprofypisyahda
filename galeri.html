@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri Aktivitas — MTs Prof. YPI Syahda</title>
+  <meta name="description" content="Galeri dokumentasi kegiatan MTs Prof. YPI Syahda Boyolali dari tahun ke tahun." />
+  <meta name="theme-color" content="#0b6b30" />
+  <link rel="icon" type="image/png" href="/images/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --green-900:#064c2b; --green-800:#0a5c29; --green-700:#0b6b30;
+      --green-600:#0f9b4d; --green-100:#eaffea; --green-50:#f6fff6;
+      --text:#222; --muted:#666; --white:#fff;
+      --header-height:86px; --radius:16px; --radius-sm:10px;
+      --shadow-sm:0 2px 10px rgba(0,0,0,.06);
+      --shadow-md:0 8px 24px rgba(0,0,0,.08);
+      --shadow-lg:0 16px 40px rgba(0,0,0,.12);
+      --transition:.3s ease;
+    }
+    *,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:"Poppins",sans-serif;
+      background:var(--green-50); color:var(--text);
+      line-height:1.7; overflow-x:hidden;
+      display:flex; flex-direction:column; min-height:100vh;
+    }
+    img { max-width:100%; display:block; }
+    a { color:inherit; }
+
+    /* ===== HEADER ===== */
+    header {
+      position:fixed; top:0; left:0; width:100%; height:var(--header-height);
+      background:rgba(11,107,48,.96); backdrop-filter:blur(10px);
+      color:#fff; display:flex; align-items:center; justify-content:space-between;
+      padding:0 6%; z-index:1000; box-shadow:0 2px 18px rgba(0,0,0,.12);
+    }
+    .logo { display:flex; align-items:center; gap:12px; min-width:0; }
+    .logo img { width:54px; height:54px; object-fit:contain; flex-shrink:0; }
+    .logo-text { display:flex; flex-direction:column; line-height:1.25; min-width:0; }
+    .logo-title { font-size:1.05rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .logo-subtitle { font-size:.72rem; color:var(--green-100); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    nav { display:flex; align-items:center; }
+    nav a {
+      position:relative; color:#fff; text-decoration:none; font-weight:500;
+      font-size:.95rem; margin:0 14px; padding:6px 0; transition:color var(--transition);
+    }
+    nav a::after {
+      content:""; position:absolute; left:0; bottom:0; width:0; height:2px;
+      background:#b8ffcf; transition:width var(--transition);
+    }
+    nav a:hover { color:#d6ffe2; }
+    nav a:hover::after { width:100%; }
+    nav a.active { color:#d6ffe2; }
+    nav a.active::after { width:100%; }
+
+    .menu-toggle {
+      display:none; flex-direction:column; justify-content:space-between;
+      width:30px; height:22px; cursor:pointer; z-index:1100;
+    }
+    .menu-toggle span {
+      display:block; height:3px; width:100%; background:#fff;
+      border-radius:3px; transition:all .35s ease;
+    }
+    .menu-toggle.active span:nth-child(1){ transform:translateY(9.5px) rotate(45deg); }
+    .menu-toggle.active span:nth-child(2){ opacity:0; }
+    .menu-toggle.active span:nth-child(3){ transform:translateY(-9.5px) rotate(-45deg); }
+    .nav-overlay {
+      position:fixed; inset:var(--header-height) 0 0 0;
+      background:rgba(255,255,255,.35); backdrop-filter:blur(6px);
+      opacity:0; visibility:hidden; transition:opacity .35s ease, visibility .35s ease;
+      z-index:1000;
+    }
+    nav.active ~ .nav-overlay { opacity:1; visibility:visible; }
+
+    @media (max-width:900px){
+      header { padding:0 5%; }
+      .menu-toggle { display:flex; }
+      nav {
+        position:absolute; top:var(--header-height); left:0; right:0;
+        flex-direction:column; background:#fff; border-top:3px solid var(--green-700);
+        text-align:center; max-height:0; overflow:hidden;
+        transition:max-height .35s ease-in-out; z-index:1050;
+      }
+      nav.active { max-height:calc(100vh - var(--header-height)); overflow:auto; padding-bottom:10px; box-shadow:var(--shadow-md); }
+      nav a { color:var(--green-700); padding:14px 0; margin:0; width:100%; border-bottom:1px solid #eef7ee; }
+      nav a:hover { background:#e8f5e9; color:var(--green-900); }
+      nav a::after { display:none; }
+      .logo img { width:46px; height:46px; }
+      .logo-title { font-size:.95rem; }
+      .logo-subtitle { font-size:.62rem; }
+    }
+
+    /* ===== MAIN ===== */
+    main {
+      padding-top: calc(var(--header-height) + 30px);
+      padding-bottom: 60px;
+      flex:1;
+    }
+
+    .page-head {
+      text-align:center;
+      padding: 20px 5% 0;
+      margin-bottom: 28px;
+    }
+    .page-head h1 {
+      font-size: clamp(1.4rem, 3.4vw, 2rem);
+      color: var(--green-700);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 12px;
+    }
+    .page-head h1::after {
+      content:""; position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+      width:70px; height:4px; border-radius:4px; background:var(--green-700);
+    }
+    .page-head p {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-top: 12px;
+      max-width: 620px;
+      margin-left: auto; margin-right: auto;
+    }
+
+    /* ===== TAB TAHUN ===== */
+    .year-tabs {
+      display:flex; flex-wrap:wrap; justify-content:center; gap:10px;
+      padding: 0 5%;
+      margin-bottom: 22px;
+    }
+    .year-tab {
+      appearance:none; border:2px solid var(--green-700);
+      background:#fff; color:var(--green-700);
+      padding:8px 22px; border-radius:50px;
+      font-weight:600; font-size:.9rem; cursor:pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+    .year-tab:hover { background:#e8f5e9; transform:translateY(-2px); }
+    .year-tab.active {
+      background: var(--green-700); color:#fff;
+      box-shadow: 0 6px 16px rgba(11,107,48,.3);
+    }
+
+    /* ===== INFO JUMLAH ===== */
+    .galeri-meta {
+      text-align:center;
+      color: var(--muted);
+      font-size: .88rem;
+      margin-bottom: 20px;
+      padding: 0 5%;
+    }
+    .galeri-meta strong { color: var(--green-700); }
+
+    /* ===== GRID ===== */
+    .galeri-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+      padding: 0 5%;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .galeri-item {
+      position:relative;
+      aspect-ratio: 1 / 1;
+      overflow:hidden;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      cursor:pointer;
+      background: #e9f7e9;
+      animation: fadeUp .5s ease both;
+    }
+    .galeri-item img {
+      width:100%; height:100%; object-fit:cover;
+      transition: transform .5s ease;
+    }
+    .galeri-item:hover img { transform: scale(1.08); }
+    .galeri-item::after {
+      content:"🔍";
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      font-size: 1.8rem;
+      background: rgba(0,0,0,.35);
+      opacity:0; transition: opacity .3s ease;
+    }
+    .galeri-item:hover::after { opacity:1; }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(16px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ===== EMPTY / LOADING ===== */
+    .galeri-state {
+      text-align:center;
+      color: var(--muted);
+      padding: 50px 5%;
+      font-size: .95rem;
+    }
+    .galeri-state .spinner {
+      width: 34px; height: 34px;
+      border: 3px solid #d5edd5;
+      border-top-color: var(--green-700);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .galeri-state .empty-icon { font-size: 2.4rem; margin-bottom: 10px; }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.92);
+      display:none;
+      justify-content:center; align-items:center;
+      z-index: 9999;
+      padding: 20px;
+      flex-direction: column;
+    }
+    .lightbox.open { display:flex; }
+    .lightbox-img {
+      max-width: 92%;
+      max-height: 82vh;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 0 30px rgba(255,255,255,.25);
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position:absolute; top:18px; right:26px;
+      font-size:40px; color:#fff; cursor:pointer; line-height:1;
+    }
+    .lightbox-nav {
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:46px; height:46px; border-radius:50%;
+      border:none; cursor:pointer;
+      background: rgba(255,255,255,.15);
+      color:#fff; font-size:22px;
+      display:flex; align-items:center; justify-content:center;
+      transition: background .3s ease;
+    }
+    .lightbox-nav:hover { background: rgba(15,155,77,.85); }
+    .lightbox-nav.prev { left: 14px; }
+    .lightbox-nav.next { right: 14px; }
+    .lightbox-caption {
+      color:#fff; margin-top: 14px;
+      font-size:.88rem; text-align:center;
+      opacity:.85; max-width:90%;
+    }
+
+    @media (max-width: 768px){
+      .galeri-grid { grid-template-columns: repeat(2, 1fr); gap:10px; padding:0 4%; }
+      .lightbox-nav { width:38px; height:38px; font-size:18px; }
+      .lightbox-close { font-size:34px; top:12px; right:18px; }
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--green-700); color:#fff;
+      text-align:center; padding: 22px 5%; margin-top:auto;
+    }
+    .footer-bottom { font-size:.82rem; opacity:.9; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="Logo MTs Prof. YPI Syahda">
+      <div class="logo-text">
+        <div class="logo-title">MTs Prof YPI SYAHDA</div>
+        <div class="logo-subtitle">Dk. Randu, Ds. Temon, Kec. Simo, Kab. Boyolali</div>
+      </div>
+    </div>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+    <nav id="navbar">
+      <a href="index.html">Beranda</a>
+      <a href="data-artikel.html">Artikel</a>
+      <a href="informasi.html">Staff Pengajar</a>
+      <a href="daftar.html">Pendaftaran</a>
+      <a href="about.html">Tentang</a>
+      <a href="galeri.html" class="active">Galeri</a>
+    </nav>
+    <div class="nav-overlay"></div>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+    <div class="page-head">
+      <h1>Galeri Aktivitas</h1>
+      <p>Dokumentasi kegiatan MTs Prof. YPI Syahda dari tahun ke tahun.</p>
+    </div>
+
+    <!-- Tab tahun (dibuat otomatis dari JS) -->
+    <div class="year-tabs" id="yearTabs"></div>
+
+    <!-- Info jumlah -->
+    <div class="galeri-meta" id="galeriMeta"></div>
+
+    <!-- Grid galeri -->
+    <div class="galeri-grid" id="galeriGrid"></div>
+
+    <!-- State: loading / kosong -->
+    <div class="galeri-state" id="galeriState" style="display:none;"></div>
+  </main>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Sebelumnya">&#10094;</button>
+    <img class="lightbox-img" id="lightboxImg" alt="Preview">
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Berikutnya">&#10095;</button>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="footer-bottom">
+      &copy; 2025 MTs Prof YPI Syahda — All Rights Reserved
+    </div>
+  </footer>
+
+  <script src="script/data-foto.js"></script>
+  <script src="script/galeri.js"></script>
+
+</body>
+</html>
