@@ -7,7 +7,7 @@
 	<title>Artikel - MTs Prof YPI SYAHDA</title>
 
 	<!-- SEO -->
-	<meta name="description" content="MTs Prof. YPI Syahda adalah Madrasah Tsanawiyah di Boyolali yang fokus mencetak generasi berakhlak Qur’ani, berilmu, disiplin, dan berdaya saing." />
+	<meta name="description" content="MTs Prof. YPI Syahda adalah Madrasah Tsanawiyah di Boyolali yang fokus mencetak generasi berakhlak Qur'ani, berilmu, disiplin, dan berdaya saing." />
 	<meta name="keywords" content="MTs, MTs Syahda, YPI Syahda, PPDB MTs, Sekolah Islam, Pendidikan Islam Boyolali, Madrasah Unggulan" />
 	<meta name="author" content="MTs Prof. YPI Syahda" />
 
@@ -20,17 +20,270 @@
 
 	<!-- Open Graph -->
 	<meta property="og:title" content="MTs Prof. YPI Syahda — Madrasah Unggulan di Boyolali" />
-	<meta property="og:description" content="Madrasah unggulan yang mencetak generasi Qur’ani dan berprestasi." />
+	<meta property="og:description" content="Madrasah unggulan yang mencetak generasi Qur'ani dan berprestasi." />
 	<meta property="og:image" content="https://mtsprofypisyahda.sch.id/images/logo.png" />
 	<meta property="og:type" content="website" />
 
 	<!-- Fonts -->
-	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
 	<!-- Styles -->
 	<link rel="stylesheet" href="style/index.css" />
 	<link rel="stylesheet" href="style/artikel.css" />
 
+<style>
+/* ===============================
+   RESET & BASE (dari daftar.html)
+================================ */
+:root {
+  --header-height: 90px;
+  --hijau-tua: #0b6b30;
+  --hijau-muda: #0f9b4d;
+  --hijau-bg: #f7fff7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--hijau-bg);
+  color: #222;
+  line-height: 1.7;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  padding-top: var(--header-height);
+  flex: 1;
+}
+
+/* ===============================
+   HEADER / NAVIGATION (dari daftar.html)
+================================ */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--hijau-tua);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 7%;
+  z-index: 1000;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  height: var(--header-height);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.logo-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.logo-subtitle {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #eaffea;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 0 18px;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #0f9b4d;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+/* ===============================
+   MOBILE NAVIGATION (dari daftar.html)
+================================ */
+@media (max-width: 900px) {
+  nav {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    background: #ffffff;
+    border-top: 3px solid var(--hijau-tua);
+    flex-direction: column;
+    text-align: center;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease-in-out;
+    z-index: 1050;
+  }
+
+  nav.active {
+    max-height: calc(100vh - 70px);
+    overflow: auto;
+    padding-bottom: 12px;
+  }
+
+  nav a {
+    color: var(--hijau-tua);
+    padding: 14px 0;
+    display: block;
+    margin: 0;
+    border-bottom: 1px solid #e3f5e3;
+  }
+
+  nav a:hover {
+    background: #e8f5e9;
+    color: #064c2b;
+  }
+
+  .menu-toggle {
+    width: 32px;
+    height: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    z-index: 1100;
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 3.5px;
+    width: 22px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 3px;
+    transition: all 0.35s ease-in-out;
+    transform-origin: center;
+  }
+
+  .menu-toggle.active span:nth-child(1) { transform: translateX(8px); opacity: 0; }
+  .menu-toggle.active span:nth-child(2) { transform: scaleX(0.6); }
+  .menu-toggle.active span:nth-child(3) { transform: translateX(-8px); opacity: 0; }
+
+  .nav-overlay {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    z-index: 1000;
+  }
+
+  nav.active ~ .nav-overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .logo img { width: 52px; height: 52px; }
+  .logo-text { line-height: 1; }
+  .logo-title { font-size: 0.95rem; margin-bottom: 4px; }
+  .logo-subtitle { font-size: 0.6rem; }
+}
+
+@media (min-width: 901px) {
+  .nav-overlay { display: none !important; }
+}
+
+/* ===============================
+   FOOTER (dari daftar.html)
+================================ */
+footer {
+  background: var(--hijau-tua);
+  color: white;
+  text-align: center;
+  padding: 24px 5%;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-social {
+  margin-bottom: 12px;
+}
+
+.footer-social a {
+  display: inline-block;
+  margin: 0 8px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.footer-social a:hover {
+  transform: scale(1.2);
+  opacity: 0.8;
+}
+
+.footer-social img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
+}
+
+.footer-bottom {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  footer {
+    width: 100vw;
+    margin: 0;
+    padding: 25px 4%;
+    box-sizing: border-box;
+  }
+
+  .footer-social img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .footer-bottom {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    padding: 0 10px;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -52,7 +305,7 @@
 		<nav id="navbar">
 			<a href="index.html">Beranda</a>
 			<a href="data-artikel.html">Artikel</a>
-			<a href="informasi.html">Informasi SPMB</a>
+			<a href="informasi.html">Staff Pengajar</a>
 			<a href="daftar.html">Pendaftaran</a>
 			<a href="about.html">Tentang</a>
 		</nav>
@@ -86,7 +339,7 @@
 		</div>
 
 		<div class="footer-bottom">
-			&copy; 2025 MTs Prof YPI Syahda — All Rights Reserved
+			&copy; 2027 MTs Prof YPI Syahda — All Rights Reserved
 		</div>
 	</footer>
 
@@ -118,34 +371,45 @@
 		grid.appendChild(card);
 	  });
 	});
-	
-	  const menuToggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('nav');
 
-  menuToggle.addEventListener('click', () => {
-    menuToggle.classList.toggle('active');
-    nav.classList.toggle('active');
-  });
-  
-  const fadeEls = document.querySelectorAll('.fade-in');
+	// ===== Menu toggle =====
+	const menuToggle = document.querySelector('.menu-toggle');
+	const nav = document.querySelector('nav');
+	const navOverlay = document.querySelector('.nav-overlay');
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('show');
-      }
-    });
-  }, { threshold: 0.15 });
+	if (menuToggle && nav) {
+	  menuToggle.addEventListener('click', () => {
+		menuToggle.classList.toggle('active');
+		nav.classList.toggle('active');
+	  });
 
-  fadeEls.forEach(el => observer.observe(el));
+	  if (navOverlay) {
+		navOverlay.addEventListener('click', () => {
+		  nav.classList.remove('active');
+		  menuToggle.classList.remove('active');
+		});
+	  }
 
-  window.addEventListener("load", function () {
-    const overlay = document.getElementById("popup-overlay");
-    overlay.classList.add("active");
-    console.log("Popup Activated");
-  });
+	  nav.querySelectorAll('a').forEach(link => {
+		link.addEventListener('click', () => {
+		  nav.classList.remove('active');
+		  menuToggle.classList.remove('active');
+		});
+	  });
+	}
+
+	// ===== Fade in scroll =====
+	const fadeEls = document.querySelectorAll('.fade-in');
+	const observer = new IntersectionObserver(entries => {
+	  entries.forEach(entry => {
+		if (entry.isIntersecting) {
+		  entry.target.classList.add('show');
+		}
+	  });
+	}, { threshold: 0.15 });
+
+	fadeEls.forEach(el => observer.observe(el));
 	</script>
-
 
 </body>
 </html>

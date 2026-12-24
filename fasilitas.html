@@ -1,0 +1,490 @@
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fasilitas — MTs Prof. YPI Syahda</title>
+  <meta name="description" content="Fasilitas pendidikan MTs Prof. YPI Syahda Boyolali: ruang kelas, laboratorium, perpustakaan, olahraga, dan lainnya." />
+  <meta name="theme-color" content="#0b6b30" />
+
+  <link rel="icon" type="image/png" href="/images/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/logo.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ===============================
+   RESET & BASE
+================================ */
+:root {
+  --header-height: 90px;
+  --hijau-tua: #0b6b30;
+  --hijau-muda: #0f9b4d;
+  --hijau-bg: #f7fff7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--hijau-bg);
+  color: #222;
+  line-height: 1.7;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  padding-top: var(--header-height);
+  flex: 1;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+/* ===============================
+   HEADER / NAVIGATION
+================================ */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--hijau-tua);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 7%;
+  z-index: 1000;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  height: var(--header-height);
+}
+
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo img { width: 60px; height: 60px; object-fit: contain; flex-shrink: 0; }
+
+.logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+.logo-title { font-size: 1.1rem; font-weight: 600; color: #fff; margin-bottom: 6px; }
+.logo-subtitle { font-size: 0.8rem; font-weight: 400; color: #eaffea; }
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 0 18px;
+  transition: color 0.3s ease;
+}
+nav a:hover { color: #0f9b4d; }
+
+.menu-toggle { display: none; flex-direction: column; cursor: pointer; }
+
+/* ===============================
+   MOBILE NAVIGATION
+================================ */
+@media (max-width: 900px) {
+  nav {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    background: #ffffff;
+    border-top: 3px solid var(--hijau-tua);
+    flex-direction: column;
+    text-align: center;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease-in-out;
+    z-index: 1050;
+  }
+  nav.active {
+    max-height: calc(100vh - 70px);
+    overflow: auto;
+    padding-bottom: 12px;
+  }
+  nav a {
+    color: var(--hijau-tua);
+    padding: 14px 0;
+    display: block;
+    margin: 0;
+    border-bottom: 1px solid #e3f5e3;
+  }
+  nav a:hover { background: #e8f5e9; color: #064c2b; }
+
+  .menu-toggle {
+    width: 32px;
+    height: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    z-index: 1100;
+  }
+  .menu-toggle span {
+    display: block;
+    height: 3.5px;
+    width: 22px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 3px;
+    transition: all 0.35s ease-in-out;
+    transform-origin: center;
+  }
+  .menu-toggle.active span:nth-child(1) { transform: translateX(8px); opacity: 0; }
+  .menu-toggle.active span:nth-child(2) { transform: scaleX(0.6); }
+  .menu-toggle.active span:nth-child(3) { transform: translateX(-8px); opacity: 0; }
+
+  .nav-overlay {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    z-index: 1000;
+  }
+  nav.active ~ .nav-overlay { opacity: 1; visibility: visible; }
+
+  .logo img { width: 52px; height: 52px; }
+  .logo-text { line-height: 1; }
+  .logo-title { font-size: 0.95rem; margin-bottom: 4px; }
+  .logo-subtitle { font-size: 0.6rem; }
+}
+
+@media (min-width: 901px) {
+  .nav-overlay { display: none !important; }
+}
+
+/* ===============================
+   PAGE HEAD
+================================ */
+.page-head {
+  text-align: center;
+  padding: 30px 5% 0;
+  margin-bottom: 26px;
+}
+.page-head h1 {
+  font-size: clamp(1.4rem, 3.4vw, 2rem);
+  color: var(--hijau-tua);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 12px;
+}
+.page-head h1::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 70px; height: 4px;
+  border-radius: 4px;
+  background: var(--hijau-tua);
+}
+.page-head p {
+  color: #666;
+  font-size: 0.95rem;
+  margin-top: 12px;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===============================
+   GRID FASILITAS
+================================ */
+.fasilitas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 0 5%;
+  max-width: 1300px;
+  margin: 0 auto 60px;
+}
+
+.fasilitas-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
+  transition: transform .3s ease, box-shadow .3s ease;
+  display: flex;
+  flex-direction: column;
+  animation: fadeUp .5s ease both;
+}
+.fasilitas-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .12);
+}
+
+/* foto */
+.fasilitas-thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  cursor: pointer;
+  background: #e9f7e9;
+}
+.fasilitas-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.fasilitas-thumb:hover img { transform: scale(1.08); }
+
+.fasilitas-thumb::after {
+  content: "🔍";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  background: rgba(0, 0, 0, .35);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.fasilitas-thumb:hover::after { opacity: 1; }
+
+/* kotak nama gedung di bawah foto */
+.fasilitas-name {
+  margin: 12px 12px 14px;
+  padding: 10px 14px;
+  background: #f0fff2;
+  border: 1.5px solid #cfe8cf;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--hijau-tua);
+  line-height: 1.35;
+  transition: all .3s ease;
+}
+.fasilitas-card:hover .fasilitas-name {
+  background: var(--hijau-tua);
+  color: #fff;
+  border-color: var(--hijau-tua);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   EMPTY STATE
+================================ */
+.fasilitas-state {
+  text-align: center;
+  color: #666;
+  padding: 50px 5%;
+  font-size: 0.95rem;
+}
+.fasilitas-state .empty-icon {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+/* ===============================
+   LIGHTBOX
+================================ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .92);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+  flex-direction: column;
+}
+.lightbox.open { display: flex; }
+.lightbox-img {
+  max-width: 92%;
+  max-height: 80vh;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(255, 255, 255, .25);
+  object-fit: contain;
+}
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 26px;
+  font-size: 40px;
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+.lightbox-close:hover { transform: rotate(90deg); }
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, .15);
+  color: #fff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .3s ease;
+}
+.lightbox-nav:hover { background: rgba(15, 155, 77, .85); }
+.lightbox-nav.prev { left: 14px; }
+.lightbox-nav.next { right: 14px; }
+
+.lightbox-caption {
+  color: #fff;
+  margin-top: 14px;
+  font-size: 0.92rem;
+  text-align: center;
+  opacity: 0.9;
+  max-width: 90%;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .fasilitas-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0 4%;
+  }
+  .fasilitas-name {
+    font-size: 0.8rem;
+    padding: 8px 10px;
+    margin: 8px 8px 10px;
+    border-radius: 10px;
+  }
+  .lightbox-nav { width: 38px; height: 38px; font-size: 18px; }
+  .lightbox-close { font-size: 34px; top: 12px; right: 18px; }
+}
+
+/* ===============================
+   FOOTER
+================================ */
+footer {
+  background: var(--hijau-tua);
+  color: white;
+  text-align: center;
+  padding: 24px 5%;
+  font-family: "Poppins", sans-serif;
+}
+.footer-social { margin-bottom: 12px; }
+.footer-social a {
+  display: inline-block;
+  margin: 0 8px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.footer-social a:hover { transform: scale(1.2); opacity: 0.8; }
+.footer-social img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
+}
+.footer-bottom { font-size: 0.85rem; opacity: 0.9; }
+
+@media (max-width: 768px) {
+  footer {
+    width: 100vw;
+    margin: 0;
+    padding: 25px 4%;
+    box-sizing: border-box;
+  }
+  .footer-social img { width: 22px; height: 22px; }
+  .footer-bottom { font-size: 0.8rem; line-height: 1.4; padding: 0 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="logo">
+    <img src="images/logo.png" alt="Logo MTs Prof. YPI Syahda">
+    <div class="logo-text">
+      <div class="logo-title">MTs Prof YPI SYAHDA</div>
+      <div class="logo-subtitle">
+        Dk. Randu, Ds. Temon, Kec. Simo, Kab. Boyolali
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-toggle" id="menu-toggle">
+    <span></span><span></span><span></span>
+  </div>
+
+  <nav id="navbar">
+    <a href="index.html">Beranda</a>
+    <a href="data-artikel.html">Artikel</a>
+    <a href="informasi.html">Staff Pengajar</a>
+    <a href="daftar.html">Pendaftaran</a>
+    <a href="about.html">Tentang</a>
+  </nav>
+  <div class="nav-overlay"></div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main>
+  <div class="page-head">
+    <h1>Fasilitas Madrasah</h1>
+    <p>Berbagai sarana dan prasarana yang mendukung proses pembelajaran di MTs Prof. YPI Syahda.</p>
+  </div>
+
+  <div class="fasilitas-grid" id="fasilitasGrid"></div>
+  <div class="fasilitas-state" id="fasilitasState" style="display:none;"></div>
+</main>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">&times;</span>
+  <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Sebelumnya">&#10094;</button>
+  <img class="lightbox-img" id="lightboxImg" alt="Preview">
+  <button class="lightbox-nav next" id="lightboxNext" aria-label="Berikutnya">&#10095;</button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-social">
+    <a href="https://instagram.com/mtsprofypisyahda" target="_blank" rel="noopener">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" alt="Instagram" width="24" height="24">
+    </a>
+    <a href="#" target="_blank" rel="noopener">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" alt="Facebook" width="24" height="24">
+    </a>
+    <a href="mailto:mtsprofypisyahda@gmail.com">
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/gmail.svg" alt="Email" width="24" height="24">
+    </a>
+  </div>
+
+  <div class="footer-bottom">
+    &copy; 2027 MTs Prof YPI Syahda — All Rights Reserved
+  </div>
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script src="script/data-fasilitas.js"></script>
+<script src="script/fasilitas.js"></script>
+</body>
+</html>

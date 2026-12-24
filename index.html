@@ -1155,42 +1155,169 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    #popup-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.55);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 99999;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity .3s ease, visibility .3s ease;
-    }
-    #popup-overlay.active { opacity: 1; visibility: visible; }
-    #popup-box {
-      background: #fff;
-      padding: 24px;
-      width: 88%;
-      max-width: 340px;
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: var(--shadow-lg);
-    }
-    #popup-box h3 { color: var(--green-700); margin-bottom: 10px; }
-    #popup-box p { font-size: .9rem; color: #444; }
-    #popup-close {
-      margin-top: 16px;
-      background: var(--green-700);
-      color: #fff;
-      padding: 10px 22px;
-      border: none;
-      border-radius: 12px;
-      font-size: .92rem;
-      cursor: pointer;
-      transition: background .2s;
-    }
-    #popup-close:hover { background: var(--green-800); }
+	/* ============================================================
+	   POPUP IKLAN / PROMO (FESTIVAL)
+	============================================================ */
+	#popup-overlay {
+	  position: fixed;
+	  inset: 0;
+	  background: rgba(0, 0, 0, .65);
+	  backdrop-filter: blur(4px);
+	  display: flex;
+	  justify-content: center;
+	  align-items: center;
+	  padding: 20px;
+	  z-index: 99999;
+	  opacity: 0;
+	  visibility: hidden;
+	  transition: opacity .35s ease, visibility .35s ease;
+	}
+	#popup-overlay.active { opacity: 1; visibility: visible; }
+
+	#popup-box {
+	  position: relative;
+	  background: #fff;
+	  width: 100%;
+	  max-width: 380px;
+	  padding: 34px 26px 26px;
+	  border-radius: 22px;
+	  text-align: center;
+	  box-shadow: var(--shadow-lg, 0 16px 40px rgba(0,0,0,.12));
+	  transform: translateY(24px) scale(.95);
+	  transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+	  overflow: hidden;
+	}
+	#popup-overlay.active #popup-box {
+	  transform: translateY(0) scale(1);
+	}
+
+	/* garis aksen atas */
+	#popup-box::before {
+	  content: "";
+	  position: absolute;
+	  top: 0; left: 0; right: 0;
+	  height: 8px;
+	  background: linear-gradient(90deg, var(--green-700, #0b6b30), var(--green-600, #0f9b4d), #f7c948);
+	}
+
+	/* badge atas */
+	#popup-box .promo-badge {
+	  display: inline-block;
+	  background: #ffe9a8;
+	  color: #8a5a00;
+	  font-size: .7rem;
+	  font-weight: 700;
+	  letter-spacing: 1.5px;
+	  padding: 5px 14px;
+	  border-radius: 50px;
+	  margin-bottom: 14px;
+	  text-transform: uppercase;
+	}
+
+	/* ikon */
+	#popup-box .promo-icon {
+	  font-size: 3rem;
+	  line-height: 1;
+	  margin-bottom: 8px;
+	  animation: promoBounce 1.6s ease-in-out infinite;
+	}
+	@keyframes promoBounce {
+	  0%, 100% { transform: translateY(0); }
+	  50%      { transform: translateY(-8px); }
+	}
+
+	/* judul */
+	#popup-box h3 {
+	  font-size: 1.45rem;
+	  font-weight: 700;
+	  color: var(--green-700, #0b6b30);
+	  margin-bottom: 6px;
+	  line-height: 1.3;
+	}
+
+	/* tanggal */
+	#popup-box .promo-date {
+	  display: inline-block;
+	  background: #f0fff2;
+	  color: var(--green-700, #0b6b30);
+	  font-weight: 600;
+	  font-size: .92rem;
+	  padding: 6px 16px;
+	  border-radius: 50px;
+	  border: 1.5px dashed #9fe0ad;
+	  margin-bottom: 14px;
+	}
+
+	/* deskripsi */
+	#popup-box p {
+	  font-size: .9rem;
+	  color: #444;
+	  line-height: 1.65;
+	  margin-bottom: 18px;
+	}
+	#popup-box p strong { color: var(--green-700, #0b6b30); }
+
+	/* tombol CTA */
+	#popup-box .promo-btn {
+	  display: block;
+	  width: 100%;
+	  background: linear-gradient(135deg, var(--green-600, #0f9b4d), var(--green-700, #0b6b30));
+	  color: #fff !important;
+	  padding: 14px 20px;
+	  border-radius: 50px;
+	  font-weight: 700;
+	  font-size: .98rem;
+	  text-decoration: none;
+	  box-shadow: 0 8px 20px rgba(15, 155, 77, .4);
+	  transition: transform .25s ease, box-shadow .25s ease;
+	  margin-bottom: 8px;
+	}
+	#popup-box .promo-btn:hover {
+	  transform: translateY(-3px);
+	  box-shadow: 0 12px 26px rgba(15, 155, 77, .5);
+	}
+	#popup-box .promo-btn:active { transform: translateY(0); }
+
+	/* tombol "nanti saja" */
+	#popup-box .promo-later {
+	  background: none;
+	  border: none;
+	  color: #888;
+	  font-size: .82rem;
+	  cursor: pointer;
+	  padding: 4px 10px;
+	  transition: color .2s;
+	  font-family: inherit;
+	}
+	#popup-box .promo-later:hover { color: #444; text-decoration: underline; }
+
+	/* tombol tutup X */
+	#popup-close {
+	  position: absolute;
+	  top: 12px; right: 14px;
+	  width: 34px; height: 34px;
+	  margin: 0;
+	  padding: 0;
+	  border-radius: 50%;
+	  border: none;
+	  background: rgba(0, 0, 0, .06);
+	  color: #555;
+	  font-size: 22px;
+	  line-height: 1;
+	  cursor: pointer;
+	  transition: background .2s, transform .2s, color .2s;
+	}
+	#popup-close:hover {
+	  background: #ffe1e1;
+	  color: #d43a3a;
+	  transform: rotate(90deg);
+	}
+
+	@media (max-width: 420px) {
+	  #popup-box { padding: 28px 20px 22px; }
+	  #popup-box h3 { font-size: 1.25rem; }
+	  #popup-box .promo-icon { font-size: 2.6rem; }
+	}
   </style>
 </head>
 <body>
@@ -1303,7 +1430,7 @@
 
   <!-- ================= GALERI ================= -->
   <section id="galeri" class="fade-in">
-    <div class="judul"><h2>Galeri Aktivitas</h2></div>
+    <div class="judul"><h2>Galeri Madrasah</h2></div>
     <div class="galeri-grid">
       <div class="galeri-item"><img src="images/hero1.jpg" alt="Aktivitas 1"></div>
       <div class="galeri-item"><img src="images/hero2.jpg" alt="Aktivitas 2"></div>
@@ -1395,7 +1522,7 @@
 
   <!-- ================= FASILITAS ================= -->
   <section id="fasilitas" class="fade-in">
-    <div class="judul"><h2>Fasilitas Pendidikan</h2></div>
+    <div class="judul"><h2>Fasilitas Madrasah</h2></div>
     <div class="fasilitas-container">
       <div class="fasilitas-item"><img src="images/ruangkelas.jpg" alt="Ruang Kelas Nyaman"><p>Ruang Kelas Nyaman</p></div>
       <div class="fasilitas-item"><img src="images/labkomputer.jpg" alt="Laboratorium Komputer"><p>Laboratorium Komputer Modern Ber-AC</p></div>
@@ -1555,18 +1682,30 @@
       </a>
     </div>
     <div class="footer-bottom">
-      &copy; 2025 MTs Prof YPI Syahda — All Rights Reserved
+      &copy; 2027 MTs Prof YPI Syahda — All Rights Reserved
     </div>
   </footer>
 
-  <!-- ================= POPUP PENGEMBANGAN ================= -->
-  <div id="popup-overlay">
-    <div id="popup-box">
-      <h3>Informasi</h3>
-      <p>Website ini sedang dalam proses pengembangan. Mohon maaf apabila terdapat fitur yang belum tersedia.</p>
-      <button id="popup-close">Tutup</button>
-    </div>
-  </div>
+  <!-- ================= POPUP PENGUMUMAN ================= -->
+	<div id="popup-overlay">
+	  <div id="popup-box">
+		<button id="popup-close" aria-label="Tutup">&times;</button>
+
+		<div class="promo-badge">PENGUMUMAN</div>
+		<div class="promo-icon">🎉</div>
+
+		<h3>Festival Anak Muslim</h3>
+		<p class="promo-date">📅 23 Januari 2027</p>
+
+		<p>
+		  Ayo ramaikan dan daftarkan putra-putri Anda di
+		  <strong>Festival Anak Muslim</strong> MTs Prof. YPI Syahda.
+		  Banyak lomba seru, hadiah menarik, dan pengalaman berharga untuk ananda!
+		</p>
+
+		<a href="festival.html" class="promo-btn">Petunjuk Festival</a>
+	  </div>
+	</div>
 
   <!-- ================= SCRIPT ================= -->
   <script type="module" src="script/visitor.js"></script>

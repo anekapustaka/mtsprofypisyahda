@@ -1,181 +1,835 @@
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 20px;
-}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artikel MTs Prof YPI SYAHDA</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/logo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/logo.png">
 
-.artikel-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 20px;
-    margin-top: 30px;
-}
+  <meta name="description" content="Profil MTs Prof YPI SYAHDA Boyolali, madrasah tsanawiyah yang unggul dalam prestasi, berkarakter Islami, dan berwawasan kebangsaan.">
 
-.artikel-card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    transition: 0.2s ease;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
+  <meta property="og:title" content="Profil MTs Prof YPI SYAHDA">
+  <meta property="og:description" content="Madrasah Tsanawiyah unggulan di Boyolali yang berkomitmen mencetak generasi berakhlak mulia dan berprestasi.">
+  <meta property="og:image" content="https://mtsprofypisyahda.sch.id/images/profil-madrasah.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mtsprofypisyahda.sch.id/profil.html">
 
-.artikel-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
-}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="">
+  <meta name="twitter:description" content="">
+  <meta name="twitter:image" content="">
 
-.artikel-card img {
-    width: 100%;
-    height: 160px;
-    object-fit: cover;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-.artikel-card-body {
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    :root {
+      --green-900: #064c2b;
+      --green-800: #0a5c29;
+      --green-700: #0b6b30;
+      --green-600: #0f9b4d;
+      --green-100: #eaffea;
+      --green-50:  #f6fff6;
+      --text: #222;
+      --muted: #666;
+      --white: #fff;
+      --header-height: 86px;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 10px rgba(0,0,0,.06);
+      --shadow-md: 0 8px 24px rgba(0,0,0,.08);
+      --shadow-lg: 0 16px 40px rgba(0,0,0,.12);
+      --transition: .3s ease;
+    }
 
-.artikel-card-title {
-    font-size: 18px;
-    color: #0b6b30;
-    font-weight: 600;
-    margin-bottom: 8px;
-    text-align: left;
-}
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-.artikel-card-excerpt {
-    font-size: 14px;
-    color: #333;
-    margin-bottom: 15px;
-    text-align: justify;
-    flex-grow: 1; /* dorong tombol ke bawah */
-}
+    html { scroll-behavior: smooth; }
 
-.btn-baca {
-    display: inline-block;
-    background: #0b6b30;
-    color: white;
-    padding: 10px 14px;
-    border-radius: 6px;
-    text-decoration: none;
-    transition: 0.2s ease;
-    text-align: center;
-    align-self: center; /* tombol ke tengah */
-    margin-top: 10px;
-}
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--green-50);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
 
-.btn-baca:hover {
-    background: #064d23;
-}
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
 
-h1 {
-    text-align: center;
-    color: #0b6b30;
-    margin-bottom: 20px;
-}
+    /* ============================================================
+       HEADER / NAV
+    ============================================================ */
+    header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: var(--header-height);
+      background: rgba(11, 107, 48, .96);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      z-index: 1000;
+      box-shadow: 0 2px 18px rgba(0,0,0,.12);
+    }
 
-/* ===============================
-   MOBILE ARTIKEL GRID
-================================ */
-@media (max-width: 768px) {
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .logo img {
+      width: 54px; height: 54px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+    .logo-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .logo-subtitle {
+      font-size: .72rem;
+      font-weight: 400;
+      color: var(--green-100);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-  .container {
-    padding: 20px 14px;
-  }
+    nav { display: flex; align-items: center; }
+    nav a {
+      position: relative;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: .95rem;
+      margin: 0 14px;
+      padding: 6px 0;
+      transition: color var(--transition);
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 2px;
+      background: #b8ffcf;
+      transition: width var(--transition);
+    }
+    nav a:hover { color: #d6ffe2; }
+    nav a:hover::after { width: 100%; }
 
-  h1 {
-    font-size: 22px;
-    margin-bottom: 16px;
-    line-height: 1.3;
-  }
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px; height: 22px;
+      cursor: pointer;
+      z-index: 1100;
+    }
+    .menu-toggle span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: #fff;
+      border-radius: 3px;
+      transition: all .35s ease;
+      transform-origin: center;
+    }
+    .menu-toggle.active span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
 
-  .artikel-grid {
-    grid-template-columns: 1fr; /* 1 kolom di mobile */
-    gap: 16px;
-    margin-top: 20px;
-  }
+    .nav-overlay {
+      position: fixed;
+      inset: var(--header-height) 0 0 0;
+      background: rgba(255,255,255,.35);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s ease, visibility .35s ease;
+      z-index: 1000;
+    }
+    nav.active ~ .nav-overlay { opacity: 1; visibility: visible; }
 
-  .artikel-card {
-    border-radius: 10px;
-  }
+    @media (max-width: 900px) {
+      header { padding: 0 5%; }
+      .menu-toggle { display: flex; }
+      nav {
+        position: absolute;
+        top: var(--header-height);
+        left: 0; right: 0;
+        flex-direction: column;
+        background: #fff;
+        border-top: 3px solid var(--green-700);
+        text-align: center;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height .35s ease-in-out;
+        z-index: 1050;
+      }
+      nav.active {
+        max-height: calc(100vh - var(--header-height));
+        overflow: auto;
+        padding-bottom: 10px;
+        box-shadow: var(--shadow-md);
+      }
+      nav a {
+        color: var(--green-700);
+        padding: 14px 0;
+        margin: 0;
+        width: 100%;
+        border-bottom: 1px solid #eef7ee;
+      }
+      nav a:hover { background: #e8f5e9; color: var(--green-900); }
+      nav a::after { display: none; }
+      .logo img { width: 46px; height: 46px; }
+      .logo-title { font-size: .95rem; }
+      .logo-subtitle { font-size: .62rem; }
+    }
 
-  .artikel-card img {
-    height: 190px; /* banner lebih besar di mobile */
-  }
+    /* ============================================================
+       KONTEN: ARTIKEL & GRID
+    ============================================================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
 
-  .artikel-card-body {
-    padding: 14px;
-  }
+    .artikel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
 
-  .artikel-card-title {
-    font-size: 16px;
-    margin-bottom: 6px;
-    line-height: 1.4;
-  }
+    .artikel-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .artikel-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    }
+    .artikel-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .artikel-card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .artikel-card-title {
+      font-size: 18px;
+      color: #0b6b30;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    .artikel-card-excerpt {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 15px;
+      text-align: justify;
+      flex-grow: 1;
+    }
+    .btn-baca {
+      display: inline-block;
+      background: #0b6b30;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.2s ease;
+      text-align: center;
+      align-self: center;
+      margin-top: 10px;
+    }
+    .btn-baca:hover { background: #064d23; }
 
-  .artikel-card-excerpt {
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 12px;
-  }
+    h1 {
+      text-align: center;
+      color: #0b6b30;
+      margin-bottom: 20px;
+    }
 
-  .btn-baca {
-    width: 100%; /* tombol full */
-    padding: 12px;
-    font-size: 14px;
-    border-radius: 8px;
-  }
-}
+    @media (max-width: 768px) {
+      .container { padding: 20px 14px; }
+      h1 { font-size: 22px; margin-bottom: 16px; line-height: 1.3; }
+      .artikel-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
+      .artikel-card { border-radius: 10px; }
+      .artikel-card img { height: 190px; }
+      .artikel-card-body { padding: 14px; }
+      .artikel-card-title { font-size: 16px; margin-bottom: 6px; line-height: 1.4; }
+      .artikel-card-excerpt { font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
+      .btn-baca { width: 100%; padding: 12px; font-size: 14px; border-radius: 8px; }
+    }
 
-.artikel-actions {
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(0,0,0,0.08);
+    .artikel-actions {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .artikel-actions button {
+      min-width: 120px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid #e0e0e0;
+      background: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .artikel-actions button:hover {
+      background: #0b5ed7;
+      color: #fff;
+      border-color: #0b5ed7;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(11,94,215,0.35);
+    }
+    .artikel-actions button:active { transform: scale(0.96); }
 
-  display: flex;
-  justify-content: center;   /* CENTER horizontal */
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
+    /* ============================================================
+       MAIN + LAYOUT ARTIKEL DETAIL
+       (ganti/poles di bawah kalau punya artikel-detail.css asli)
+    ============================================================ */
+    main {
+      padding-top: calc(var(--header-height) + 30px);
+      padding-bottom: 60px;
+      flex: 1;
+    }
 
-.artikel-actions button {
-  min-width: 120px;
-  padding: 12px 22px;
-  border-radius: 999px;      /* pill modern */
-  border: 1px solid #e0e0e0;
-  background: #ffffff;
+    .artikel-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 32px;
+      align-items: start;
+    }
 
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
+    .artikel-detail {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 28px;
+    }
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+    .artikel-banner {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      background: #e9f7e9;
+    }
 
-  cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-}
+    .artikel-title {
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      color: var(--green-700);
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: left;
+      margin-bottom: 10px;
+    }
 
-/* hover modern */
-.artikel-actions button:hover {
-  background: #0b5ed7;
-  color: #fff;
-  border-color: #0b5ed7;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(11,94,215,0.35);
-}
+    .artikel-meta {
+      font-size: .88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #eef7ee;
+    }
 
-/* efek klik */
-.artikel-actions button:active {
-  transform: scale(0.96);
-}
+    .artikel-content {
+      font-size: .98rem;
+      line-height: 1.85;
+      color: #333;
+    }
+    .artikel-content p { margin-bottom: 14px; }
+    .artikel-content h2, .artikel-content h3 {
+      color: var(--green-700);
+      margin: 22px 0 10px;
+      line-height: 1.35;
+    }
+    .artikel-content img {
+      border-radius: var(--radius-sm);
+      margin: 16px auto;
+    }
+    .artikel-content ul, .artikel-content ol {
+      padding-left: 1.4rem;
+      margin-bottom: 14px;
+    }
 
+    .artikel-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .artikel-tags .tag {
+      display: inline-block;
+      background: var(--green-50);
+      color: var(--green-700);
+      border: 1.5px solid #cfe8cf;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: .82rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+    .artikel-tags .tag:hover {
+      background: var(--green-700);
+      color: #fff;
+      border-color: var(--green-700);
+    }
+
+    .artikel-author-box {
+      margin-top: 26px;
+      padding: 18px 20px;
+      background: var(--green-50);
+      border-left: 4px solid var(--green-700);
+      border-radius: var(--radius-sm);
+      font-size: .92rem;
+      line-height: 1.7;
+    }
+    .artikel-author-box strong {
+      display: block;
+      color: var(--green-700);
+      margin-bottom: 6px;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .artikel-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .sidebar-box {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+    }
+    .sidebar-box h3 {
+      font-size: 1.05rem;
+      color: var(--green-700);
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eef7ee;
+    }
+
+    .artikel-lainnya {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .artikel-lainnya-item a {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition);
+    }
+    .artikel-lainnya-item a:hover { background: var(--green-50); }
+    .artikel-lainnya-item img {
+      width: 76px; height: 62px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .artikel-lainnya-body h5 {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--green-700);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .info-box .info-item {
+      font-size: .88rem;
+      line-height: 1.6;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .info-box .info-item.title strong {
+      color: var(--green-700);
+      font-size: .9rem;
+    }
+    .wa-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green-50);
+      border: 1.5px solid #d5edd5;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: all var(--transition);
+    }
+    .wa-link:hover {
+      background: #e6f7e6;
+      transform: translateY(-2px);
+    }
+    .wa-link img { width: 26px; height: 26px; flex-shrink: 0; }
+    .wa-text { display: flex; flex-direction: column; line-height: 1.3; }
+    .wa-number {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--green-700);
+    }
+    .wa-admin {
+      font-size: .76rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .artikel-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 0 14px;
+      }
+      .artikel-detail { padding: 18px; }
+      .artikel-title { text-align: left; }
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--green-700);
+      color: #fff;
+      text-align: center;
+      padding: 22px 5%;
+      margin-top: auto;
+    }
+    .footer-social { margin-bottom: 10px; }
+    .footer-social a {
+      display: inline-block;
+      margin: 0 8px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .footer-social a:hover { transform: scale(1.2); opacity: .85; }
+    .footer-social img { width: 22px; height: 22px; filter: brightness(0) invert(1); }
+    .footer-bottom { font-size: .82rem; opacity: .9; }
+
+    /* ============================================================
+       TEMPEL CSS artikel-detail.css ASLI DI SINI (kalau ada)
+    ============================================================ */
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="Logo">
+      <div class="logo-text">
+        <div class="logo-title">MTs Prof YPI SYAHDA</div>
+        <div class="logo-subtitle">
+          Dk. Randu, Ds. Temon, Kec. Simo, Kab. Boyolali
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span><span></span><span></span>
+    </div>
+
+    <nav id="navbar">
+      <a href="index.html">Beranda</a>
+      <a href="data-artikel.html">Artikel</a>
+      <a href="informasi.html">Informasi SPMB</a>
+      <a href="daftar.html">Pendaftaran</a>
+      <a href="about.html">Tentang</a>
+    </nav>
+
+    <div class="nav-overlay"></div>
+  </header>
+
+  <main>
+    <div class="artikel-layout">
+
+      <article class="artikel-detail">
+        <img id="artikel-banner" class="artikel-banner" alt="Banner Artikel">
+        <h1 id="artikel-title" class="artikel-title"></h1>
+
+        <div class="artikel-meta" id="artikel-meta"></div>
+
+        <div class="artikel-content" id="artikel-content"></div>
+        <div class="artikel-tags" id="artikel-tags"></div>
+
+        <div class="artikel-author-box">
+          <strong>Redaksi MTs Prof YPI Syahda</strong>
+          <p>
+            Redaksi MTs Prof YPI Syahda merupakan tim resmi yang melakukan
+            penyusunan, pengelolaan, dan publikasi seluruh informasi di lingkungan MTs Prof YPI SYAHDA.
+            Tim redaksi menyajikan berita kegiatan, pengumuman resmi, serta artikel
+            edukatif yang bertujuan untuk memberikan informasi yang akurat, edukatif,
+            dan bermanfaat bagi peserta didik, orang tua, serta masyarakat luas.
+          </p>
+        </div>
+      </article>
+
+      <aside class="artikel-sidebar">
+        <div class="sidebar-box">
+          <h3>Artikel Lainnya</h3>
+          <div id="artikel-lainnya" class="artikel-lainnya"></div>
+        </div>
+
+        <div class="sidebar-box info-box">
+          <h3>Media Informasi</h3>
+
+          <p class="info-item title">
+            <strong>Narahubung Penerimaan Murid Baru MTs Prof YPI Syahda</strong>
+          </p>
+
+          <p class="info-item">
+            📍 Dk. Randu RT 08 RW02, Ds. Temon, Kec. Simo, Kab. Boyolali 57377
+          </p>
+
+          <a href="https://wa.me/6283838327070" target="_blank" class="wa-link">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+            <div class="wa-text">
+              <span class="wa-number">0838-3832-7070</span>
+              <span class="wa-admin">Hj. Siti Syamsiyah, S.Pd., M.Pd</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/6281299115834" target="_blank" class="wa-link">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+            <div class="wa-text">
+              <span class="wa-number">0812-9911-5834</span>
+              <span class="wa-admin">Hj. Yunita Niqrisah Dwi Pratiwi, S.E., M.Si</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/6285848439984" target="_blank" class="wa-link">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+            <div class="wa-text">
+              <span class="wa-number">0858-4843-9984</span>
+              <span class="wa-admin">Drs. Shomat</span>
+            </div>
+          </a>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-social">
+      <a href="https://instagram.com/mtsprofypisyahda" target="_blank">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" alt="Instagram" width="24" height="24">
+      </a>
+      <a href="#">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" alt="Facebook" width="24" height="24">
+      </a>
+      <a href="mailto:mtsprofypisyahda@gmail.com">
+        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/gmail.svg" alt="Email" width="24" height="24">
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2025 MTs Prof YPI Syahda — All Rights Reserved
+    </div>
+  </footer>
+
+  <script src="database/data-artikel.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug");
+
+      if (!slug || typeof articles === "undefined") return;
+
+      const a = Array.isArray(articles)
+        ? articles.find(item => item.slug === slug)
+        : articles[slug];
+
+      if (!a) return;
+
+      document.title = `${a.title} | MTs Prof YPI Syahda`;
+
+      const plainText = a.excerpt || a.description ||
+        a.content.replace(/<[^>]*>/g, "").substring(0, 160);
+
+      setMeta("description", plainText);
+      setMeta("keywords", a.keywords || `${a.title}, MTs YPI Syahda, Artikel Pendidikan`);
+      setLink("canonical", `${window.location.origin}/artikel.html?slug=${a.slug}`);
+
+      setOG("og:title", a.title);
+      setOG("og:description", plainText);
+      setOG("og:image", a.banner);
+      setOG("og:url", `${window.location.origin}/artikel.html?slug=${a.slug}`);
+      setOG("og:type", "article");
+    });
+
+    function setMeta(name, content) {
+      let meta = document.querySelector(`meta[name="${name}"]`);
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.setAttribute("name", name);
+        document.head.appendChild(meta);
+      }
+      meta.setAttribute("content", content);
+    }
+
+    function setOG(property, content) {
+      let meta = document.querySelector(`meta[property="${property}"]`);
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.setAttribute("property", property);
+        document.head.appendChild(meta);
+      }
+      meta.setAttribute("content", content);
+    }
+
+    function setLink(rel, href) {
+      let link = document.querySelector(`link[rel="${rel}"]`);
+      if (!link) {
+        link = document.createElement("link");
+        link.setAttribute("rel", rel);
+        document.head.appendChild(link);
+      }
+      link.setAttribute("href", href);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("slug");
+
+      const article = articles.find(a => a.slug === slug);
+      if (!article) return;
+
+      document.getElementById("artikel-banner").src = article.banner;
+      document.getElementById("artikel-title").innerText = article.title;
+      document.getElementById("artikel-meta").innerText =
+        `${article.date} • ${article.author}`;
+      document.getElementById("artikel-content").innerHTML = article.content;
+
+      const tagBox = document.getElementById("artikel-tags");
+      tagBox.innerHTML = "";
+
+      if (article.tags) {
+        article.tags.forEach(tag => {
+          const a = document.createElement("a");
+          a.href = `tag.html?tag=${tag}`;
+          a.className = "tag";
+          a.textContent = tag.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+          tagBox.appendChild(a);
+        });
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const currentSlug = params.get("slug");
+
+      const container = document.getElementById("artikel-lainnya");
+      if (!container) return;
+
+      if (!Array.isArray(articles)) {
+        container.innerHTML = "<p>Data artikel tidak tersedia</p>";
+        return;
+      }
+
+      let otherArticles = articles.filter(a => a.slug !== currentSlug);
+
+      for (let i = otherArticles.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [otherArticles[i], otherArticles[j]] = [otherArticles[j], otherArticles[i]];
+      }
+
+      const MAX_ARTIKEL = 10;
+
+      otherArticles.slice(0, MAX_ARTIKEL).forEach(a => {
+        const item = document.createElement("div");
+        item.className = "artikel-lainnya-item";
+
+        item.innerHTML = `
+          <a href="artikel.html?slug=${a.slug}">
+            <img src="${a.banner}" alt="${a.title}">
+            <div class="artikel-lainnya-body">
+              <h5>${a.title}</h5>
+            </div>
+          </a>
+        `;
+
+        container.appendChild(item);
+      });
+    });
+
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      nav.classList.toggle('active');
+    });
+
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.15 });
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
