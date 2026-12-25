@@ -269,182 +269,178 @@
       .logo-subtitle { font-size: .62rem; }
     }
 
-	/* ============================================================
-	   HERO
-	============================================================ */
-	section.hero {
-	  position: relative;
-	  margin-top: var(--header-height);
-	  margin-bottom: 0;
-	  width: 100%;
-	  height: clamp(520px, 82vh, 860px);
-	  overflow: hidden;
-	  background: var(--green-900);
-	  padding: 0 !important;
-	}
+    /* ============================================================
+       HERO
+    ============================================================ */
+    section.hero {
+      position: relative;
+      margin-top: var(--header-height);
+      margin-bottom: 0;
+      width: 100%;
+      height: clamp(520px, 82vh, 860px);
+      overflow: hidden;
+      background: var(--green-900);
+      padding: 0 !important;
+    }
 
-	.hero-inner {
-	  position: relative;
-	  width: 100%;
-	  height: 100%;
-	  max-width: none;
-	  aspect-ratio: auto;
-	  border-radius: 0;
-	  overflow: hidden;
-	  margin: 0;
-	}
+    .hero-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      aspect-ratio: auto;
+      border-radius: 0;
+      overflow: hidden;
+      margin: 0;
+    }
 
-	.slides {
-	  display: flex;
-	  width: 100%;
-	  height: 100%;
-	  transition: transform 1s cubic-bezier(.65,.05,.36,1);
-	  will-change: transform;
-	}
+    .slides {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 1s cubic-bezier(.65,.05,.36,1);
+      will-change: transform;
+    }
 
-	.slide {
-	  flex: 0 0 100%;
-	  width: 100%;
-	  height: 100%;
-	  background-size: cover;
-	  background-position: center;
-	  background-repeat: no-repeat;
-	  position: relative;
-	  background-color: var(--green-900);
-	}
+    .slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      background-color: var(--green-900);
+    }
 
-	.slide::after {
-	  content: "";
-	  position: absolute;
-	  inset: 0;
-	  background: linear-gradient(
-		180deg,
-		rgba(0,0,0,.15) 0%,
-		rgba(0,0,0,.35) 45%,
-		rgba(0,50,20,.75) 100%
-	  );
-	}
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0,0,0,.15) 0%,
+        rgba(0,0,0,.35) 45%,
+        rgba(0,50,20,.75) 100%
+      );
+    }
 
-	/* Konten hero */
-	.hero-content {
-	  position: absolute;
-	  inset: 0;
-	  z-index: 2;
-	  display: flex;
-	  flex-direction: column;
-	  justify-content: center;
-	  align-items: center;
-	  text-align: center;
-	  padding: 0 6%;
-	  color: #fff;
-	}
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 6%;
+      color: #fff;
+    }
 
-	.hero-content h1 {
-	  max-width: 900px;
-	  font-size: clamp(1.5rem, 4vw, 2.7rem);
-	  font-weight: 700;
-	  line-height: 1.35;
-	  margin-bottom: 26px;
-	  text-shadow: 0 4px 18px rgba(0,0,0,.55);
-	  animation: heroFadeUp .9s ease both;
-	}
+    .hero-content h1 {
+      max-width: 900px;
+      font-size: clamp(1.5rem, 4vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 26px;
+      text-shadow: 0 4px 18px rgba(0,0,0,.55);
+      animation: heroFadeUp .9s ease both;
+    }
 
-	.hero-content .btn-cta {
-	  display: inline-block;
-	  background: #0f9b4d;
-	  color: #fff !important;
-	  padding: 14px 34px;
-	  border-radius: 50px;
-	  text-decoration: none;
-	  font-weight: 600;
-	  font-size: 1rem;
-	  box-shadow: 0 6px 18px rgba(15,155,77,.35);
-	  transition: background .3s ease, transform .3s ease;
-	  opacity: 1 !important;
-	  visibility: visible !important;
-	}
+    .hero-content .btn-cta {
+      display: inline-block;
+      background: #0f9b4d;
+      color: #fff !important;
+      padding: 14px 34px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(15,155,77,.35);
+      transition: background .3s ease, transform .3s ease;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
 
-	@keyframes heroFadeUp {
-	  from { opacity: 0; transform: translateY(24px); }
-	  to   { opacity: 1; transform: translateY(0); }
-	}
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
-	/* Indikator slide (dots) */
-	.hero-dots {
-	  position: absolute;
-	  left: 50%;
-	  bottom: 22px;
-	  transform: translateX(-50%);
-	  z-index: 3;
-	  display: flex;
-	  gap: 10px;
-	}
-	.hero-dots button {
-	  width: 10px;
-	  height: 10px;
-	  border-radius: 50%;
-	  border: none;
-	  padding: 0;
-	  cursor: pointer;
-	  background: rgba(255,255,255,.45);
-	  transition: all .3s ease;
-	}
-	.hero-dots button.active {
-	  background: #fff;
-	  width: 26px;
-	  border-radius: 50px;
-	}
+    .hero-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      gap: 10px;
+    }
+    .hero-dots button {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      background: rgba(255,255,255,.45);
+      transition: all .3s ease;
+    }
+    .hero-dots button.active {
+      background: #fff;
+      width: 26px;
+      border-radius: 50px;
+    }
 
-	/* Panah navigasi */
-	.hero-arrow {
-	  position: absolute;
-	  top: 50%;
-	  transform: translateY(-50%);
-	  z-index: 3;
-	  width: 44px;
-	  height: 44px;
-	  border-radius: 50%;
-	  border: none;
-	  cursor: pointer;
-	  background: rgba(0,0,0,.35);
-	  color: #fff;
-	  font-size: 20px;
-	  display: flex;
-	  align-items: center;
-	  justify-content: center;
-	  transition: background .3s ease, transform .3s ease;
-	  backdrop-filter: blur(4px);
-	}
-	.hero-arrow:hover { background: rgba(15,155,77,.85); }
-	.hero-arrow.prev { left: 18px; }
-	.hero-arrow.next { right: 18px; }
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: rgba(0,0,0,.35);
+      color: #fff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .3s ease, transform .3s ease;
+      backdrop-filter: blur(4px);
+    }
+    .hero-arrow:hover { background: rgba(15,155,77,.85); }
+    .hero-arrow.prev { left: 18px; }
+    .hero-arrow.next { right: 18px; }
 
-	/* ===== JARAK OTOMATIS SETELAH HERO ===== */
-	.hero + * {
-	  margin-top: 56px;
-	}
+    .hero + * {
+      margin-top: 56px;
+    }
 
-	@media (max-width: 768px) {
-	  section.hero {
-		height: clamp(440px, 72vh, 640px);
-	  }
-	  .hero-content h1 {
-		font-size: clamp(1.25rem, 5.2vw, 1.7rem);
-		margin-bottom: 20px;
-	  }
-	  .hero-arrow {
-		width: 38px;
-		height: 38px;
-		font-size: 17px;
-	  }
-	  .hero-arrow.prev { left: 10px; }
-	  .hero-arrow.next { right: 10px; }
-	  .hero-dots { bottom: 14px; }
+    @media (max-width: 768px) {
+      section.hero {
+        height: clamp(440px, 72vh, 640px);
+      }
+      .hero-content h1 {
+        font-size: clamp(1.25rem, 5.2vw, 1.7rem);
+        margin-bottom: 20px;
+      }
+      .hero-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+      }
+      .hero-arrow.prev { left: 10px; }
+      .hero-arrow.next { right: 10px; }
+      .hero-dots { bottom: 14px; }
 
-	  .hero + * {
-		margin-top: 36px;
-	  }
-	}
+      .hero + * {
+        margin-top: 36px;
+      }
+    }
 
     /* ============================================================
        SECTION / JUDUL
@@ -686,44 +682,6 @@
     }
 
     /* ============================================================
-       EKSTRAKURIKULER
-    ============================================================ */
-    #ekstra { background: linear-gradient(180deg, transparent, #eeffee 30%, #e4ffe4 50%, #eeffee 70%, transparent); }
-    .ekstra-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .ekstra-card {
-      background: #fff;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      padding: 24px 18px;
-      text-align: center;
-      transition: all var(--transition);
-    }
-    .ekstra-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
-    .ekstra-card img {
-      width: 64px; height: 64px;
-      object-fit: contain;
-      margin: 0 auto 12px;
-    }
-    .ekstra-card h4 {
-      font-size: 1.08rem;
-      color: var(--green-700);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .ekstra-card p { font-size: .9rem; line-height: 1.55; color: #444; }
-    @media (max-width: 900px) { .ekstra-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) {
-      .ekstra-grid { grid-template-columns: 1fr; gap: 14px; }
-      .ekstra-card { padding: 20px 16px; }
-    }
-
-    /* ============================================================
        SIKLUS
     ============================================================ */
     #siklus { background: linear-gradient(180deg, transparent, #eeffee 30%, #e4ffe4 50%, #eeffee 70%, transparent); }
@@ -814,132 +772,97 @@
     }
 
     /* ============================================================
-       STAFF
+       INFO KONTAK
     ============================================================ */
-    #staff { background: linear-gradient(180deg, transparent, #eeffee 30%, #e4ffe4 50%, #eeffee 70%, transparent); text-align: center; }
-    .staff-container {
+    #info-kontak { background: linear-gradient(180deg, transparent, #eeffee 30%, #e4ffe4 50%, #eeffee 70%, transparent); }
+    .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 22px;
       max-width: 1200px;
       margin: 0 auto;
+      width: 100%;
     }
-    .staff-item {
+    .info-card {
       background: #fff;
-      border: 1.5px solid #d9efd9;
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .info-card h4 { font-size: 1.25rem; color: var(--green-700); }
+    .info-card p { font-size: .95rem; line-height: 1.6; }
+    .info-card ul { list-style: disc; padding-left: 1.2rem; line-height: 1.7; font-size: .92rem; }
+    .info-card li { margin-bottom: 5px; }
+
+    .info-card .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      background: var(--green-600, #0f9b4d);
+      color: #fff !important;
+      padding: 12px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .92rem;
+      line-height: 1;
+      box-shadow: 0 6px 18px rgba(15,155,77,.35);
+      transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
+      margin-top: 6px;
+      white-space: nowrap;
+    }
+    .info-card .btn-cta:hover {
+      background: var(--green-800, #0a5c29);
+      color: #fff !important;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(15,155,77,.45);
+    }
+    .info-card .btn-cta:active {
+      transform: translateY(0);
+    }
+
+    .kontak-list { display: flex; flex-direction: column; gap: 12px; }
+    .kontak-item {
+      display: flex;
+      align-items: center;
+      background: #f8fff8;
+      border: 1.5px solid #d5edd5;
       border-radius: var(--radius-sm);
-      padding: 14px 10px;
+      padding: 10px 14px;
+      text-decoration: none;
       transition: all var(--transition);
     }
-    .staff-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
-    .staff-item img {
-      width: 100%; height: 160px;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
-      margin-bottom: 10px;
-      transition: transform .5s ease;
+    .kontak-item:hover { background: #e6f7e6; transform: translateY(-2px); }
+    .wa-icon-circle {
+      background: var(--green-700);
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-right: 12px;
     }
-    .staff-item:hover img { transform: scale(1.06); }
-    .staff-item h4 { font-size: .95rem; font-weight: 600; color: var(--green-700); margin-bottom: 3px; }
-    .staff-item p { font-size: .85rem; color: #444; }
-    @media (max-width: 600px) {
-      .staff-container { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-      .staff-item img { height: 120px; }
+    .wa-icon-circle img { width: 20px; height: 20px; filter: invert(100%) brightness(100%); }
+    .kontak-text strong { color: var(--green-700); font-size: .92rem; display: block; }
+    .kontak-text p { color: #333; font-size: .85rem; margin: 0; }
+
+    @media (max-width: 768px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .info-card { padding: 22px 18px; }
+      .info-card .btn-cta {
+        align-self: stretch;
+        text-align: center;
+        justify-content: center;
+      }
     }
 
     /* ============================================================
-       INFO KONTAK
-    ============================================================ */
-	#info-kontak { background: linear-gradient(180deg, transparent, #eeffee 30%, #e4ffe4 50%, #eeffee 70%, transparent); }
-	.info-grid {
-	  display: grid;
-	  grid-template-columns: repeat(2, 1fr);
-	  gap: 22px;
-	  max-width: 1200px;
-	  margin: 0 auto;
-	  width: 100%;
-	}
-	.info-card {
-	  background: #fff;
-	  padding: 28px 24px;
-	  border-radius: var(--radius);
-	  box-shadow: var(--shadow-sm);
-	  display: flex;
-	  flex-direction: column;
-	  gap: 12px;
-	}
-	.info-card h4 { font-size: 1.25rem; color: var(--green-700); }
-	.info-card p { font-size: .95rem; line-height: 1.6; }
-	.info-card ul { list-style: disc; padding-left: 1.2rem; line-height: 1.7; font-size: .92rem; }
-	.info-card li { margin-bottom: 5px; }
-
-	/* Tombol CTA di info-card */
-	.info-card .btn-cta {
-	  display: inline-flex;
-	  align-items: center;
-	  justify-content: center;
-	  align-self: flex-start;
-	  background: var(--green-600, #0f9b4d);
-	  color: #fff !important;
-	  padding: 12px 28px;
-	  border-radius: 50px;
-	  text-decoration: none;
-	  font-weight: 600;
-	  font-size: .92rem;
-	  line-height: 1;
-	  box-shadow: 0 6px 18px rgba(15,155,77,.35);
-	  transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
-	  margin-top: 6px;
-	  white-space: nowrap;
-	}
-	.info-card .btn-cta:hover {
-	  background: var(--green-800, #0a5c29);
-	  color: #fff !important;
-	  transform: translateY(-3px);
-	  box-shadow: 0 10px 24px rgba(15,155,77,.45);
-	}
-	.info-card .btn-cta:active {
-	  transform: translateY(0);
-	}
-
-	.kontak-list { display: flex; flex-direction: column; gap: 12px; }
-	.kontak-item {
-	  display: flex;
-	  align-items: center;
-	  background: #f8fff8;
-	  border: 1.5px solid #d5edd5;
-	  border-radius: var(--radius-sm);
-	  padding: 10px 14px;
-	  text-decoration: none;
-	  transition: all var(--transition);
-	}
-	.kontak-item:hover { background: #e6f7e6; transform: translateY(-2px); }
-	.wa-icon-circle {
-	  background: var(--green-700);
-	  border-radius: 50%;
-	  width: 36px; height: 36px;
-	  display: flex;
-	  align-items: center;
-	  justify-content: center;
-	  flex-shrink: 0;
-	  margin-right: 12px;
-	}
-	.wa-icon-circle img { width: 20px; height: 20px; filter: invert(100%) brightness(100%); }
-	.kontak-text strong { color: var(--green-700); font-size: .92rem; display: block; }
-	.kontak-text p { color: #333; font-size: .85rem; margin: 0; }
-
-	@media (max-width: 768px) {
-	  .info-grid { grid-template-columns: 1fr; }
-	  .info-card { padding: 22px 18px; }
-	  .info-card .btn-cta {
-		align-self: stretch;
-		text-align: center;
-		justify-content: center;
-	  }
-	}
-
-    /* ============================================================
-       STATISTIK POPUP (TOMBOL + MODAL)
+       STATISTIK POPUP
     ============================================================ */
     .visitor-trigger-wrap {
       display: flex;
@@ -980,7 +903,6 @@
       100% { box-shadow: 0 0 0 0 rgba(15,155,77,0); }
     }
 
-    /* ===== MODAL ===== */
     .visitor-modal-overlay {
       position: fixed;
       inset: 0;
@@ -1036,7 +958,6 @@
     }
     .visitor-modal-close:hover { background: #f0f0f0; color: #333; }
 
-    /* ==== isi statistik (compact) ==== */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1142,7 +1063,7 @@
     .footer-bottom { font-size: .82rem; opacity: .9; }
 
     /* ============================================================
-       ANIMASI & POPUP LAMA
+       ANIMASI & POPUP PROMO
     ============================================================ */
     .fade-in {
       opacity: 0;
@@ -1155,169 +1076,145 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-	/* ============================================================
-	   POPUP IKLAN / PROMO (FESTIVAL)
-	============================================================ */
-	#popup-overlay {
-	  position: fixed;
-	  inset: 0;
-	  background: rgba(0, 0, 0, .65);
-	  backdrop-filter: blur(4px);
-	  display: flex;
-	  justify-content: center;
-	  align-items: center;
-	  padding: 20px;
-	  z-index: 99999;
-	  opacity: 0;
-	  visibility: hidden;
-	  transition: opacity .35s ease, visibility .35s ease;
-	}
-	#popup-overlay.active { opacity: 1; visibility: visible; }
+    #popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 99999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+    #popup-overlay.active { opacity: 1; visibility: visible; }
 
-	#popup-box {
-	  position: relative;
-	  background: #fff;
-	  width: 100%;
-	  max-width: 380px;
-	  padding: 34px 26px 26px;
-	  border-radius: 22px;
-	  text-align: center;
-	  box-shadow: var(--shadow-lg, 0 16px 40px rgba(0,0,0,.12));
-	  transform: translateY(24px) scale(.95);
-	  transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
-	  overflow: hidden;
-	}
-	#popup-overlay.active #popup-box {
-	  transform: translateY(0) scale(1);
-	}
+    #popup-box {
+      position: relative;
+      background: #fff;
+      width: 100%;
+      max-width: 380px;
+      padding: 34px 26px 26px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: var(--shadow-lg, 0 16px 40px rgba(0,0,0,.12));
+      transform: translateY(24px) scale(.95);
+      transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+      overflow: hidden;
+    }
+    #popup-overlay.active #popup-box {
+      transform: translateY(0) scale(1);
+    }
 
-	/* garis aksen atas */
-	#popup-box::before {
-	  content: "";
-	  position: absolute;
-	  top: 0; left: 0; right: 0;
-	  height: 8px;
-	  background: linear-gradient(90deg, var(--green-700, #0b6b30), var(--green-600, #0f9b4d), #f7c948);
-	}
+    #popup-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--green-700, #0b6b30), var(--green-600, #0f9b4d), #f7c948);
+    }
 
-	/* badge atas */
-	#popup-box .promo-badge {
-	  display: inline-block;
-	  background: #ffe9a8;
-	  color: #8a5a00;
-	  font-size: .7rem;
-	  font-weight: 700;
-	  letter-spacing: 1.5px;
-	  padding: 5px 14px;
-	  border-radius: 50px;
-	  margin-bottom: 14px;
-	  text-transform: uppercase;
-	}
+    #popup-box .promo-badge {
+      display: inline-block;
+      background: #ffe9a8;
+      color: #8a5a00;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
 
-	/* ikon */
-	#popup-box .promo-icon {
-	  font-size: 3rem;
-	  line-height: 1;
-	  margin-bottom: 8px;
-	  animation: promoBounce 1.6s ease-in-out infinite;
-	}
-	@keyframes promoBounce {
-	  0%, 100% { transform: translateY(0); }
-	  50%      { transform: translateY(-8px); }
-	}
+    #popup-box .promo-icon {
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 8px;
+      animation: promoBounce 1.6s ease-in-out infinite;
+    }
+    @keyframes promoBounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
 
-	/* judul */
-	#popup-box h3 {
-	  font-size: 1.45rem;
-	  font-weight: 700;
-	  color: var(--green-700, #0b6b30);
-	  margin-bottom: 6px;
-	  line-height: 1.3;
-	}
+    #popup-box h3 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--green-700, #0b6b30);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
 
-	/* tanggal */
-	#popup-box .promo-date {
-	  display: inline-block;
-	  background: #f0fff2;
-	  color: var(--green-700, #0b6b30);
-	  font-weight: 600;
-	  font-size: .92rem;
-	  padding: 6px 16px;
-	  border-radius: 50px;
-	  border: 1.5px dashed #9fe0ad;
-	  margin-bottom: 14px;
-	}
+    #popup-box .promo-date {
+      display: inline-block;
+      background: #f0fff2;
+      color: var(--green-700, #0b6b30);
+      font-weight: 600;
+      font-size: .92rem;
+      padding: 6px 16px;
+      border-radius: 50px;
+      border: 1.5px dashed #9fe0ad;
+      margin-bottom: 14px;
+    }
 
-	/* deskripsi */
-	#popup-box p {
-	  font-size: .9rem;
-	  color: #444;
-	  line-height: 1.65;
-	  margin-bottom: 18px;
-	}
-	#popup-box p strong { color: var(--green-700, #0b6b30); }
+    #popup-box p {
+      font-size: .9rem;
+      color: #444;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    #popup-box p strong { color: var(--green-700, #0b6b30); }
 
-	/* tombol CTA */
-	#popup-box .promo-btn {
-	  display: block;
-	  width: 100%;
-	  background: linear-gradient(135deg, var(--green-600, #0f9b4d), var(--green-700, #0b6b30));
-	  color: #fff !important;
-	  padding: 14px 20px;
-	  border-radius: 50px;
-	  font-weight: 700;
-	  font-size: .98rem;
-	  text-decoration: none;
-	  box-shadow: 0 8px 20px rgba(15, 155, 77, .4);
-	  transition: transform .25s ease, box-shadow .25s ease;
-	  margin-bottom: 8px;
-	}
-	#popup-box .promo-btn:hover {
-	  transform: translateY(-3px);
-	  box-shadow: 0 12px 26px rgba(15, 155, 77, .5);
-	}
-	#popup-box .promo-btn:active { transform: translateY(0); }
+    #popup-box .promo-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, var(--green-600, #0f9b4d), var(--green-700, #0b6b30));
+      color: #fff !important;
+      padding: 14px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: .98rem;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(15, 155, 77, .4);
+      transition: transform .25s ease, box-shadow .25s ease;
+      margin-bottom: 8px;
+    }
+    #popup-box .promo-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(15, 155, 77, .5);
+    }
+    #popup-box .promo-btn:active { transform: translateY(0); }
 
-	/* tombol "nanti saja" */
-	#popup-box .promo-later {
-	  background: none;
-	  border: none;
-	  color: #888;
-	  font-size: .82rem;
-	  cursor: pointer;
-	  padding: 4px 10px;
-	  transition: color .2s;
-	  font-family: inherit;
-	}
-	#popup-box .promo-later:hover { color: #444; text-decoration: underline; }
+    #popup-close {
+      position: absolute;
+      top: 12px; right: 14px;
+      width: 34px; height: 34px;
+      margin: 0;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, .06);
+      color: #555;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .2s, transform .2s, color .2s;
+    }
+    #popup-close:hover {
+      background: #ffe1e1;
+      color: #d43a3a;
+      transform: rotate(90deg);
+    }
 
-	/* tombol tutup X */
-	#popup-close {
-	  position: absolute;
-	  top: 12px; right: 14px;
-	  width: 34px; height: 34px;
-	  margin: 0;
-	  padding: 0;
-	  border-radius: 50%;
-	  border: none;
-	  background: rgba(0, 0, 0, .06);
-	  color: #555;
-	  font-size: 22px;
-	  line-height: 1;
-	  cursor: pointer;
-	  transition: background .2s, transform .2s, color .2s;
-	}
-	#popup-close:hover {
-	  background: #ffe1e1;
-	  color: #d43a3a;
-	  transform: rotate(90deg);
-	}
-
-	@media (max-width: 420px) {
-	  #popup-box { padding: 28px 20px 22px; }
-	  #popup-box h3 { font-size: 1.25rem; }
-	  #popup-box .promo-icon { font-size: 2.6rem; }
-	}
+    @media (max-width: 420px) {
+      #popup-box { padding: 28px 20px 22px; }
+      #popup-box h3 { font-size: 1.25rem; }
+      #popup-box .promo-icon { font-size: 2.6rem; }
+    }
   </style>
 </head>
 <body>
@@ -1338,34 +1235,35 @@
     <nav id="navbar">
       <a href="index.html">Beranda</a>
       <a href="data-artikel.html">Artikel</a>
-      <a href="informasi.html">Staff Pengajar</a>
+	  <a href="galeri.html">Galeri</a>
+	  <a href="fasilitas.html">Fasilitas</a>
       <a href="daftar.html">Pendaftaran</a>
       <a href="about.html">Tentang</a>
     </nav>
     <div class="nav-overlay"></div>
   </header>
 
-<!-- ================= HERO ================= -->
-	<section class="hero">
-	  <div class="hero-inner">
-		<div class="slides" id="heroSlides">
-		  <div class="slide" style="background-image: url('images/hero1.jpg');"></div>
-		  <div class="slide" style="background-image: url('images/hero2.jpg');"></div>
-		  <div class="slide" style="background-image: url('images/hero3.jpeg');"></div>
-		  <div class="slide" style="background-image: url('images/hero4.jpeg');"></div>
-		</div>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="slides" id="heroSlides">
+        <div class="slide" style="background-image: url('images/hero1.jpg');"></div>
+        <div class="slide" style="background-image: url('images/hero2.jpg');"></div>
+        <div class="slide" style="background-image: url('images/hero3.jpeg');"></div>
+        <div class="slide" style="background-image: url('images/hero4.jpeg');"></div>
+      </div>
 
-		<div class="hero-content">
-		  <h1>"Mencetak Generasi Qur'ani, Berilmu, dan Berdaya Saing Global."</h1>
-		  <a href="informasi.html" class="btn-cta">Info Lengkap SPMB</a>
-		</div>
+      <div class="hero-content">
+        <h1>"Mencetak Generasi Qur'ani, Berilmu, dan Berdaya Saing Global."</h1>
+        <a href="informasi.html" class="btn-cta">Info Lengkap SPMB</a>
+      </div>
 
-		<button class="hero-arrow prev" id="heroPrev" aria-label="Slide sebelumnya">&#10094;</button>
-		<button class="hero-arrow next" id="heroNext" aria-label="Slide berikutnya">&#10095;</button>
+      <button class="hero-arrow prev" id="heroPrev" aria-label="Slide sebelumnya">&#10094;</button>
+      <button class="hero-arrow next" id="heroNext" aria-label="Slide berikutnya">&#10095;</button>
 
-		<div class="hero-dots" id="heroDots"></div>
-	  </div>
-	</section>
+      <div class="hero-dots" id="heroDots"></div>
+    </div>
+  </section>
 
   <!-- ================= VISI & MISI ================= -->
   <div class="judul">
@@ -1454,22 +1352,6 @@
     <img class="lightbox-img" id="lightbox-img" alt="Preview">
   </div>
 
-  <!-- ================= EKSTRAKURIKULER ================= -->
-  <section id="ekstra" class="fade-in">
-    <div class="judul"><h2>Ekstrakurikuler</h2></div>
-    <div class="ekstra-grid">
-      <div class="ekstra-card"><img src="images/ekstra1.png" alt="Pramuka"><h4>Pramuka</h4><p>Mengajarkan kedisiplinan, kepemimpinan, dan kerja sama tim.</p></div>
-      <div class="ekstra-card"><img src="images/ekstra2.png" alt="Pencak Silat"><h4>Pencak Silat</h4><p>Belajar bela diri tradisional untuk kesehatan, disiplin, dan karakter.</p></div>
-      <div class="ekstra-card"><img src="images/ekstra3.png" alt="Olahraga"><h4>Olahraga</h4><p>Berbagai cabang olahraga untuk kesehatan dan prestasi siswa.</p></div>
-      <div class="ekstra-card"><img src="images/ekstra4.png" alt="Kesenian"><h4>Kesenian</h4><p>Mengembangkan kreativitas melalui seni musik, tari, dan teater.</p></div>
-      <div class="ekstra-card"><img src="images/ekstra5.png" alt="Informatika Dasar"><h4>Teknologi Informasi</h4><p>Mempelajari teknologi, coding, dan desain grafis.</p></div>
-      <div class="ekstra-card"><img src="images/ekstra6.png" alt="Desain Grafis"><h4>Desain Grafis</h4><p>Belajar desain digital, ilustrasi, dan kreativitas visual.</p></div>
-      <div class="ekstra-card"><img src="images/ekstra7.png" alt="Hadroh"><h4>Hadroh</h4><p>Mengasah kemampuan musik Islami dan menghidupkan budaya tradisi.</p></div>
-      <div class="ekstra-card"><img src="images/ekstra8.png" alt="Renang"><h4>Renang</h4><p>Melatih kebugaran, keberanian, dan keterampilan hidup siswa.</p></div>
-      <div class="ekstra-card"><img src="images/ekstra8.png" alt="Pecinta Alam"><h4>Pecinta Alam</h4><p>Membina kecintaan terhadap lingkungan, keterampilan survival, dan kepedulian sosial melalui kegiatan hiking, camping, dan eksplorasi alam.</p></div>
-    </div>
-  </section>
-
   <!-- ================= SIKLUS ================= -->
   <section id="siklus" class="fade-in">
     <div class="judul"><h2>Siklus Kegiatan</h2></div>
@@ -1537,21 +1419,6 @@
     </div>
     <div class="lihat-selengkapnya">
       <a href="fasilitas.html" class="btn-selengkapnya">Lihat Selengkapnya</a>
-    </div>
-  </section>
-
-  <!-- ================= STAFF ================= -->
-  <section id="staff" class="fade-in">
-    <div class="judul"><h2>Staff Pengajar</h2></div>
-    <div class="staff-container">
-      <div class="staff-item"><img src="images/guru1.jpg" alt="Kepala Madrasah"><h4>Proses</h4><p>Kepala Madrasah</p></div>
-      <div class="staff-item"><img src="images/guru2.jpg" alt="Guru IPA"><h4>Proses</h4><p>Guru IPA</p></div>
-      <div class="staff-item"><img src="images/guru3.jpg" alt="Guru Bahasa Arab"><h4>Proses</h4><p>Guru Bahasa Arab</p></div>
-      <div class="staff-item"><img src="images/guru4.jpg" alt="Guru Tahfidz"><h4>Proses</h4><p>Guru Tahfidz</p></div>
-      <div class="staff-item"><img src="images/guru5.jpg" alt="Guru Matematika"><h4>Proses</h4><p>Guru Matematika</p></div>
-    </div>
-    <div class="lihat-selengkapnya">
-      <a href="staff.html" class="btn-selengkapnya">Lihat Selengkapnya</a>
     </div>
   </section>
 
@@ -1687,97 +1554,94 @@
   </footer>
 
   <!-- ================= POPUP PENGUMUMAN ================= -->
-	<div id="popup-overlay">
-	  <div id="popup-box">
-		<button id="popup-close" aria-label="Tutup">&times;</button>
+  <div id="popup-overlay">
+    <div id="popup-box">
+      <button id="popup-close" aria-label="Tutup">&times;</button>
 
-		<div class="promo-badge">PENGUMUMAN</div>
-		<div class="promo-icon">🎉</div>
+      <div class="promo-badge">PENGUMUMAN</div>
+      <div class="promo-icon">🎉</div>
 
-		<h3>Festival Anak Muslim</h3>
-		<p class="promo-date">📅 23 Januari 2027</p>
+      <h3>Festival Anak Muslim</h3>
+      <p class="promo-date">📅 23 Januari 2027</p>
 
-		<p>
-		  Ayo ramaikan dan daftarkan putra-putri Anda di
-		  <strong>Festival Anak Muslim</strong> MTs Prof. YPI Syahda.
-		  Banyak lomba seru, hadiah menarik, dan pengalaman berharga untuk ananda!
-		</p>
+      <p>
+        Ayo ramaikan dan daftarkan putra-putri Anda di
+        <strong>Festival Anak Muslim</strong> MTs Prof. YPI Syahda.
+        Banyak lomba seru, hadiah menarik, dan pengalaman berharga untuk ananda!
+      </p>
 
-		<a href="festival.html" class="promo-btn">Petunjuk Festival</a>
-	  </div>
-	</div>
+      <a href="festival.html" class="promo-btn">Petunjuk Festival</a>
+    </div>
+  </div>
 
   <!-- ================= SCRIPT ================= -->
   <script type="module" src="script/visitor.js"></script>
 
   <script>
+    // ----- SLIDER HERO -----
+    (function () {
+      const slidesEl = document.getElementById('heroSlides');
+      const slides = slidesEl ? slidesEl.querySelectorAll('.slide') : [];
+      const total = slides.length;
+      if (!total) return;
 
-// ----- SLIDER HERO -----
-	(function () {
-	  const slidesEl = document.getElementById('heroSlides');
-	  const slides = slidesEl ? slidesEl.querySelectorAll('.slide') : [];
-	  const total = slides.length;
-	  if (!total) return;
+      const dotsWrap = document.getElementById('heroDots');
+      const prevBtn = document.getElementById('heroPrev');
+      const nextBtn = document.getElementById('heroNext');
 
-	  const dotsWrap = document.getElementById('heroDots');
-	  const prevBtn = document.getElementById('heroPrev');
-	  const nextBtn = document.getElementById('heroNext');
+      let current = 0;
+      let timer = null;
+      const INTERVAL = 5000;
 
-	  let current = 0;
-	  let timer = null;
-	  const INTERVAL = 5000;
+      const dots = [];
+      for (let i = 0; i < total; i++) {
+        const b = document.createElement('button');
+        b.setAttribute('aria-label', `Slide ${i + 1}`);
+        b.addEventListener('click', () => goTo(i, true));
+        dotsWrap.appendChild(b);
+        dots.push(b);
+      }
 
-	  // buat dots
-	  const dots = [];
-	  for (let i = 0; i < total; i++) {
-		const b = document.createElement('button');
-		b.setAttribute('aria-label', `Slide ${i + 1}`);
-		b.addEventListener('click', () => goTo(i, true));
-		dotsWrap.appendChild(b);
-		dots.push(b);
-	  }
+      function render() {
+        slidesEl.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      }
 
-	  function render() {
-		slidesEl.style.transform = `translateX(-${current * 100}%)`;
-		dots.forEach((d, i) => d.classList.toggle('active', i === current));
-	  }
+      function goTo(index, manual) {
+        current = (index + total) % total;
+        render();
+        if (manual) restart();
+      }
 
-	  function goTo(index, manual) {
-		current = (index + total) % total;
-		render();
-		if (manual) restart();
-	  }
+      function next() { goTo(current + 1); }
+      function prev() { goTo(current - 1); }
 
-	  function next() { goTo(current + 1); }
-	  function prev() { goTo(current - 1); }
+      function start() { timer = setInterval(next, INTERVAL); }
+      function stop() { clearInterval(timer); }
+      function restart() { stop(); start(); }
 
-	  function start() { timer = setInterval(next, INTERVAL); }
-	  function stop() { clearInterval(timer); }
-	  function restart() { stop(); start(); }
+      prevBtn.addEventListener('click', () => goTo(current - 1, true));
+      nextBtn.addEventListener('click', () => goTo(current + 1, true));
 
-	  prevBtn.addEventListener('click', () => goTo(current - 1, true));
-	  nextBtn.addEventListener('click', () => goTo(current + 1, true));
+      const hero = document.querySelector('.hero');
+      hero.addEventListener('mouseenter', stop);
+      hero.addEventListener('mouseleave', start);
 
-	  // pause saat hover (desktop)
-	  const hero = document.querySelector('.hero');
-	  hero.addEventListener('mouseenter', stop);
-	  hero.addEventListener('mouseleave', start);
+      let startX = 0, isDown = false;
+      hero.addEventListener('touchstart', e => {
+        isDown = true; startX = e.touches[0].clientX;
+      }, { passive: true });
+      hero.addEventListener('touchend', e => {
+        if (!isDown) return;
+        isDown = false;
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 50) diff < 0 ? goTo(current + 1, true) : goTo(current - 1, true);
+      });
 
-	  // swipe mobile
-	  let startX = 0, isDown = false;
-	  hero.addEventListener('touchstart', e => {
-		isDown = true; startX = e.touches[0].clientX;
-	  }, { passive: true });
-	  hero.addEventListener('touchend', e => {
-		if (!isDown) return;
-		isDown = false;
-		const diff = e.changedTouches[0].clientX - startX;
-		if (Math.abs(diff) > 50) diff < 0 ? goTo(current + 1, true) : goTo(current - 1, true);
-	  });
+      render();
+      start();
+    })();
 
-	  render();
-	  start();
-	})();
     // ----- MENU MOBILE -----
     const menuToggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('nav');
@@ -1795,7 +1659,7 @@
     }, { threshold: 0.12 });
     fadeEls.forEach(el => observer.observe(el));
 
-    // ----- POPUP PENGEMBANGAN -----
+    // ----- POPUP PENGUMUMAN -----
     window.addEventListener('load', () => {
       document.getElementById('popup-overlay').classList.add('active');
     });
